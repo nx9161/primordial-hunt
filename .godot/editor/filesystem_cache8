@@ -1,5 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1797296209
+::res://::1797297582
 default_bus_layout.tres::AudioBusLayout::-1::1797294904::0::1::::<><>::
 DEVELOPMENT_SUMMARY.md::TextFile::-1::1797294439::0::1::::<><>::
 export_presets.cfg::TextFile::-1::1797296205::0::1::::<><>::
@@ -11,12 +11,12 @@ FINAL_SUMMARY.md::TextFile::-1::1797295645::0::1::::<><>::
 ::res://resources/audio/ambient/::1797290596
 ::res://resources/audio/music/::1797290596
 ::res://resources/audio/sfx/::1797290596
-::res://resources/data/::1797297038
-armor_data.tres::Resource::-1::1797296651::0::1::::<><>::
-beast_data.tres::Resource::-1::1797296833::0::1::::<><>::
-crafting_recipes.tres::Resource::-1::1797296945::0::1::::<><>::
-region_data.tres::Resource::-1::1797297038::0::1::::<><>::
-weapon_data.tres::Resource::-1::1797296878::0::1::::<><>::
+::res://resources/data/::1797298125
+armor_data.tres::Resource::-1::1797297866::0::1::::<><>::
+beast_data.tres::Resource::-1::1797298084::0::1::::<><>::
+crafting_recipes.tres::Resource::-1::1797298094::0::1::::<><>::
+region_data.tres::Resource::-1::1797298125::0::1::::<><>::
+weapon_data.tres::Resource::-1::1797298125::0::1::::<><>::
 ::res://resources/materials/::1797290596
 ::res://resources/models/::1797290596
 ::res://resources/shaders/::1797290596
@@ -96,5 +96,5 @@ TweenUtils.gd::GDScript::-1::1797290819::0::1::::TweenUtils<>RefCounted<>::
 Campfire.gd::GDScript::-1::1797292309::0::1::::Campfire<>StaticBody3D<>::
 Island.gd::GDScript::-1::1797292235::0::1::::Island<>Node3D<>::
 ResourceNode.gd::GDScript::-1::1797292309::0::1::::ResourceNode<>RigidBody3D<>::
-::res://templates/::1797296209
+::res://templates/::1797297954
 ::res://templates/web/::1797296255

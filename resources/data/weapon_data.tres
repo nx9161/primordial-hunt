@@ -169,4 +169,3 @@ weapons = {
 "skills": ["place", "bait", "camouflage"],
 "animation_set": "trap_large"
 }
-}

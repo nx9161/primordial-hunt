@@ -259,4 +259,3 @@ recipes = {
 "unlocked_by_default": false,
 "unlock_condition": "complete_tower_part_2"
 }
-}
