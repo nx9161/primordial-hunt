@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3
+
+[ext_resource type="Script" path="res://scripts/beasts/Raptor.gd" id="1_raptor_script"]
+[ext_resource type="PackedScene" path="res://scenes/beasts/BeastBase.tscn" id="2_base"]
+
+[node name="Raptor" type="CharacterBody3D"]
+script = ExtResource("1_raptor_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+	[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D"]
+	shape = SubResource("1_shape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="HitboxArea" type="Area3D" parent="."]
+monitoring = false
+monitorable = true
+collision_layer = 1
+collision_mask = 2
+	[node name="HitboxShape" type="CollisionShape3D" parent="HitboxArea"]
+	shape = SubResource("2_hitbox_shape")
+
+[node name="HurtboxArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 2
+collision_mask = 1
+	[node name="HurtboxShape" type="CollisionShape3D" parent="HurtboxArea"]
+	shape = SubResource("3_hurtbox_shape")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 4
+collision_mask = 1
+	[node name="DetectionShape" type="CollisionShape3D" parent="DetectionArea"]
+	shape = SubResource("4_detection_shape")
+
+[node name="TrackSpawner" type="Node3D" parent="."]
+position = Vector3(0, 0.1, 0)
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="."]
+bus = "SFX"
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+
+[node name="FeatherParticles" type="GPUParticles3D" parent="."]
+emitting = false
+one_shot = true
+process_material = SubResource("5_feather_mat")
+
+[sub_resource type="CapsuleShape3D" id="1_shape"]
+radius = 0.4
+height = 1.2
+
+[sub_resource type="CapsuleShape3D" id="2_hitbox_shape"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="3_hurtbox_shape"]
+radius = 0.45
+height = 1.1
+
+[sub_resource type="SphereShape3D" id="4_detection_shape"]
+radius = 25.0
+
+[sub_resource type="StandardMaterial3D" id="5_feather_mat"]
+shading_mode = 2
+transparency = 1
+albedo_color = Color(0.4, 0.3, 0.5)

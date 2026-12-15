@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/world/ResourceNode.gd" id="1_resource_script"]
+
+[node name="ResourceNode" type="RigidBody3D"]
+script = ExtResource("1_resource_script")
+mass = 5.0
+friction = 1.0
+bounce = 0.1
+sleep_threshold = 0.1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+	[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D"]
+	shape = SubResource("1_shape")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 3
+collision_mask = 1
+	[node name="InteractionShape" type="CollisionShape3D" parent="InteractionArea"]
+	shape = SubResource("2_interaction_shape")
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 10
+lifetime = 0.5
+one_shot = true
+speed_scale = 1.0
+process_material = SubResource("3_particle_mat")
+
+[sub_resource type="BoxShape3D" id="1_shape"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="SphereShape3D" id="2_interaction_shape"]
+radius = 1.5
+
+[sub_resource type="StandardMaterial3D" id="3_particle_mat"]
+shading_mode = 2
+transparency = 1
+albedo_color = Color(1.0, 1.0, 1.0)

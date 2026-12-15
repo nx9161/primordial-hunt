@@ -1,0 +1,210 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_hud_script"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud_script")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+anchors_preset = 0
+offset_left = 20
+offset_top = 20
+offset_right = 320
+offset_bottom = 180
+theme_override_constants/separation = 8
+
+	[node name="HealthBar" type="HBoxContainer" parent="TopLeft"]
+	theme_override_constants/separation = 5
+	
+		[node name="HealthIcon" type="TextureRect" parent="HealthBar"]
+		custom_minimum_size = Vector2(24, 24)
+		stretch_mode = 1
+		
+		[node name="HealthBG" type="TextureProgressBar" parent="HealthBar"]
+		custom_minimum_size = Vector2(200, 24)
+		min_value = 0
+		max_value = 100
+		value = 100
+		filled = true
+		
+		[node name="HealthText" type="Label" parent="HealthBar"]
+		text = "100/100"
+		custom_minimum_size = Vector2(80, 24)
+		horizontal_alignment = 2
+		custom_font_sizes/font_size = 14
+
+	[node name="StaminaBar" type="HBoxContainer" parent="TopLeft"]
+	theme_override_constants/separation = 5
+	
+		[node name="StaminaIcon" type="TextureRect" parent="StaminaBar"]
+		custom_minimum_size = Vector2(24, 24)
+		stretch_mode = 1
+		
+		[node name="StaminaBG" type="TextureProgressBar" parent="StaminaBar"]
+		custom_minimum_size = Vector2(200, 24)
+		min_value = 0
+		max_value = 100
+		value = 100
+		filled = true
+		
+		[node name="StaminaText" type="Label" parent="StaminaBar"]
+		text = "100/100"
+		custom_minimum_size = Vector2(80, 24)
+		horizontal_alignment = 2
+		custom_font_sizes/font_size = 14
+
+	[node name="HungerBar" type="HBoxContainer" parent="TopLeft"]
+	theme_override_constants/separation = 5
+	
+		[node name="HungerIcon" type="TextureRect" parent="HungerBar"]
+		custom_minimum_size = Vector2(24, 24)
+		stretch_mode = 1
+		
+		[node name="HungerBG" type="TextureProgressBar" parent="HungerBar"]
+		custom_minimum_size = Vector2(200, 24)
+		min_value = 0
+		max_value = 100
+		value = 100
+		filled = true
+		
+		[node name="HungerText" type="Label" parent="HungerBar"]
+		text = "100/100"
+		custom_minimum_size = Vector2(80, 24)
+		horizontal_alignment = 2
+		custom_font_sizes/font_size = 14
+
+[node name="BottomRight" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320
+offset_top = -180
+offset_right = -20
+offset_bottom = -20
+alignment = 3
+theme_override_constants/separation = 8
+
+	[node name="WeaponSlot" type="HBoxContainer" parent="BottomRight"]
+	alignment = 3
+	theme_override_constants/separation = 10
+	
+		[node name="WeaponIcon" type="TextureRect" parent="WeaponSlot"]
+		custom_minimum_size = Vector2(64, 64)
+		stretch_mode = 1
+		
+		[node name="WeaponInfo" type="VBoxContainer" parent="WeaponSlot"]
+			[node name="WeaponName" type="Label" parent="WeaponInfo"]
+			text = "Fire-Hardened Spear"
+			custom_font_sizes/font_size = 16
+			horizontal_alignment = 2
+			
+			[node name="WeaponDurability" type="TextureProgressBar" parent="WeaponInfo"]
+			custom_minimum_size = Vector2(120, 6)
+			min_value = 0
+			max_value = 100
+			value = 100
+			filled = true
+
+	[node name="QuickHealSlot" type="HBoxContainer" parent="BottomRight"]
+	alignment = 3
+	theme_override_constants/separation = 10
+	
+		[node name="HealIcon" type="TextureRect" parent="QuickHealSlot"]
+		custom_minimum_size = Vector2(48, 48)
+		stretch_mode = 1
+		
+		[node name="HealCount" type="Label" parent="QuickHealSlot"]
+		text = "x3"
+		custom_font_sizes/font_size = 24
+		horizontal_alignment = 2
+		vertical_alignment = 1
+
+	[node name="AmmoSlot" type="HBoxContainer" parent="BottomRight"]
+	alignment = 3
+	theme_override_constants/separation = 10
+	visible = false
+	
+		[node name="AmmoIcon" type="TextureRect" parent="AmmoSlot"]
+		custom_minimum_size = Vector2(48, 48)
+		stretch_mode = 1
+		
+		[node name="AmmoCount" type="Label" parent="AmmoSlot"]
+		text = "10"
+		custom_font_sizes/font_size = 24
+		horizontal_alignment = 2
+		vertical_alignment = 1
+
+[node name="TopCenter" type="HBoxContainer" parent="."]
+anchors_preset = 2
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -200
+offset_top = 20
+offset_right = 200
+offset_bottom = 60
+alignment = 2
+
+	[node name="ObjectiveText" type="Label" parent="TopCenter"]
+	text = "Find the Signal Tower"
+	custom_font_sizes/font_size = 18
+	horizontal_alignment = 1
+	visible = false
+
+[node name="BottomCenter" type="HBoxContainer" parent="."]
+anchors_preset = 6
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300
+offset_top = -100
+offset_right = 300
+offset_bottom = -20
+alignment = 2
+
+	[node name="InteractionPrompt" type="Label" parent="BottomCenter"]
+	text = "[E] Interact"
+	custom_font_sizes/font_size = 20
+	horizontal_alignment = 1
+	visible = false
+	modulate = Color(1, 1, 1, 0.9)
+
+[node name="Notifications" type="VBoxContainer" parent="."]
+anchors_preset = 4
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_left = -250
+offset_top = 100
+offset_right = 250
+offset_bottom = 300
+alignment = 2
+theme_override_constants/separation = 5
+
+[node name="LockOnIndicator" type="Control" parent="."]
+anchors_preset = 4
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -40
+offset_top = -40
+offset_right = 40
+offset_bottom = 40
+visible = false
+
+	[node name="LockOnRing" type="TextureRect" parent="LockOnIndicator"]
+	anchors_preset = 15
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	grow_horizontal = 2
+	grow_vertical = 2
+	stretch_mode = 1
+
+[node name="TrackingVisionOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.3, 0.1, 0.15)
+visible = false

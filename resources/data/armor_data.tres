@@ -1,0 +1,111 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+name = "armor_data"
+class = "ArmorDatabase"
+
+[resource_data]
+armor_sets = {
+"hide_basic": {
+"display_name": "Cured Hide Armor",
+"description": "Basic protection from scraped hides. Light and flexible.",
+"tier": 1,
+"pieces": {
+"head": {"defense": 3, "weight": 1.0, "durability": 50},
+"chest": {"defense": 8, "weight": 3.0, "durability": 80},
+"arms": {"defense": 4, "weight": 1.5, "durability": 50},
+"legs": {"defense": 5, "weight": 2.0, "durability": 60}
+},
+"total_defense": 20,
+"total_weight": 7.5,
+"set_bonus": null,
+"crafting_cost": {"rawhide": 6, "sinew": 3, "fat": 2},
+"upgrades": ["hide_reinforced", "hide_light"],
+"resistances": {"physical": 0.1, "fire": 0.05, "bleed": 0.1}
+},
+"hide_reinforced": {
+"display_name": "Reinforced Hide Armor",
+"description": "Layered with bone plates. Heavier but far more protective.",
+"tier": 2,
+"pieces": {
+"head": {"defense": 8, "weight": 2.0, "durability": 80},
+"chest": {"defense": 18, "weight": 6.0, "durability": 120},
+"arms": {"defense": 10, "weight": 3.0, "durability": 80},
+"legs": {"defense": 12, "weight": 4.0, "durability": 100}
+},
+"total_defense": 48,
+"total_weight": 15.0,
+"set_bonus": {"name": "Thick Skin", "effect": "Reduce bleed duration by 30%"},
+"crafting_cost": {"hide_basic": 1, "bone_plate": 4, "sinew": 5, "raptor_claw": 2},
+"upgrades": ["hide_plated", "hide_warded"],
+"resistances": {"physical": 0.2, "fire": 0.1, "bleed": 0.25}
+},
+"hide_light": {
+"display_name": "Stalker's Hide Armor",
+"description": "Thinned and treated for silence. Minimal protection, maximum stealth.",
+"tier": 2,
+"pieces": {
+"head": {"defense": 2, "weight": 0.5, "durability": 40},
+"chest": {"defense": 5, "weight": 1.5, "durability": 60},
+"arms": {"defense": 2, "weight": 0.8, "durability": 40},
+"legs": {"defense": 3, "weight": 1.0, "durability": 50}
+},
+"total_defense": 12,
+"total_weight": 3.8,
+"set_bonus": {"name": "Silent Step", "effect": "Reduce tracking detection range by 40%"},
+"crafting_cost": {"hide_basic": 1, "ashen_stag_hide": 3, "vine_cord": 2, "obsidian_dust": 2},
+"upgrades": ["hide_shadow", "hide_wind"],
+"resistances": {"physical": 0.05, "fire": 0.05, "bleed": 0.05}
+},
+"mammoth_hide": {
+"display_name": "Mammoth Plate Armor",
+"description": "Thick shaggy hide with obsidian-tusk reinforcements. Nearly impervious to claws.",
+"tier": 3,
+"pieces": {
+"head": {"defense": 15, "weight": 4.0, "durability": 150},
+"chest": {"defense": 35, "weight": 12.0, "durability": 200},
+"arms": {"defense": 20, "weight": 6.0, "durability": 150},
+"legs": {"defense": 25, "weight": 8.0, "durability": 180}
+},
+"total_defense": 95,
+"total_weight": 30.0,
+"set_bonus": {"name": "Unstoppable", "effect": "Immune to knockback under 5.0; reduce stun duration by 50%"},
+"crafting_cost": {"mammoth_hide": 8, "obsidian_chunk": 6, "sinew": 10, "mammoth_tusk_shard": 4},
+"upgrades": ["mammoth_ancient", "mammoth_titan"],
+"resistances": {"physical": 0.4, "fire": 0.3, "bleed": 0.3, "impact": 0.5}
+},
+"sabertooth_pelt": {
+"display_name": "Ember Sabertooth Armor",
+"description": "Glowing pelt that radiates heat. Grants fire resistance and burns attackers.",
+"tier": 3,
+"pieces": {
+"head": {"defense": 10, "weight": 2.5, "durability": 100},
+"chest": {"defense": 22, "weight": 5.0, "durability": 140},
+"arms": {"defense": 14, "weight": 3.0, "durability": 110},
+"legs": {"defense": 16, "weight": 4.0, "durability": 120}
+},
+"total_defense": 62,
+"total_weight": 14.5,
+"set_bonus": {"name": "Magma Blood", "effect": "Melee attackers take 15 fire damage; immune to fire"},
+"crafting_cost": {"sabertooth_pelt": 2, "magma_gland": 2, "sinew": 6, "obsidian_shard": 4},
+"upgrades": ["sabertooth_inferno", "sabertooth_ash"],
+"resistances": {"physical": 0.25, "fire": 1.0, "bleed": 0.2, "heat": 1.0}
+},
+"wyrm_scale": {
+"display_name": "Lava Wyrm Scale Armor",
+"description": "Overlapping volcanic glass scales. The pinnacle of protection.",
+"tier": 4,
+"pieces": {
+"head": {"defense": 20, "weight": 3.0, "durability": 200},
+"chest": {"defense": 45, "weight": 8.0, "durability": 250},
+"arms": {"defense": 25, "weight": 4.0, "durability": 200},
+"legs": {"defense": 30, "weight": 5.0, "durability": 220}
+},
+"total_defense": 120,
+"total_weight": 20.0,
+"set_bonus": {"name": "Wyrm's Hide", "effect": "Immune to fire/heat; reflect 25% melee damage; magma swim"},
+"crafting_cost": {"wyrm_scale": 12, "magma_core": 2, "obsidian_heart": 1, "sinew": 15},
+"upgrades": [],
+"resistances": {"physical": 0.5, "fire": 1.0, "heat": 1.0, "bleed": 0.4, "impact": 0.3}
+}
+}

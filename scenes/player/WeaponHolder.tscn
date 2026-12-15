@@ -1,0 +1,5 @@
+[gd_scene load_steps=1 format=3
+
+[node name="WeaponHolder" type="Node3D"]
+
+# Weapons will be instantiated as children at runtime

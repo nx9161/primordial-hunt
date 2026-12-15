@@ -1,0 +1,168 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+name = "region_data"
+class = "RegionDatabase"
+
+[resource_data]
+regions = {
+"jungle_ravines": {
+"display_name": "Jungle Ravines",
+"description": "Dense volcanic jungle with deep ravines. Home to raptor packs and ashen stags.",
+"tier": 1,
+"recommended_level": 1,
+"biome": "jungle",
+"connections": ["black_sand_coast", "steaming_springs"],
+"shortcuts": ["ravine_zip_line", "vine_bridge"],
+"landmarks": ["crash_site", "first_campfire", "raptor_den", "stag_grazing_grounds", "hidden_cave_1"],
+"beast_populations": {
+"raptor": {"count": 3, "pack_size": 3, "respawn_hours": 2},
+"ashen_stag": {"count": 2, "herd_size": 4, "respawn_hours": 4}
+},
+"resources": {
+"wood_shaft": {"abundance": 0.8, "nodes": 15},
+"vine_cord": {"abundance": 0.9, "nodes": 12},
+"medicinal_herb": {"abundance": 0.6, "nodes": 8},
+"volcanic_rock": {"abundance": 0.4, "nodes": 10},
+"clean_water": {"abundance": 0.7, "nodes": 5},
+"rawhide": {"abundance": 0.3, "nodes": 3}
+},
+"hazards": ["quicksand", "venomous_plants", "flash_floods"],
+"weather": ["rain", "mist", "humid"],
+"time_of_day_effects": {"night": "raptor_activity_increased", "dawn": "stag_grazing"},
+"unlock_requirements": {},
+"campfire_locations": ["crash_site", "ravine_overlook", "hidden_cave_1"],
+"fast_travel_points": ["crash_site"]
+},
+"black_sand_coast": {
+"display_name": "Black Sand Coast",
+"description": "Obsidian shores where the jungle meets the ash sea. Sabertooths prowl the dunes.",
+"tier": 2,
+"recommended_level": 2,
+"biome": "coast",
+"connections": ["jungle_ravines", "lava_fields"],
+"shortcuts": ["coastal_cave", "tide_pools_path"],
+"landmarks": ["shipwreck", "sabertooth_territory", "tide_pools", "obsidian_cliffs", "hidden_cave_2"],
+"beast_populations": {
+"sabertooth": {"count": 2, "territory_size": 2, "respawn_hours": 6},
+"raptor": {"count": 1, "pack_size": 2, "respawn_hours": 3},
+"ashen_stag": {"count": 1, "herd_size": 3, "respawn_hours": 6}
+},
+"resources": {
+"volcanic_rock": {"abundance": 1.0, "nodes": 20},
+"obsidian_shard": {"abundance": 0.7, "nodes": 10},
+"basalt_head": {"abundance": 0.8, "nodes": 8},
+"sinew": {"abundance": 0.4, "nodes": 4},
+"honey": {"abundance": 0.3, "nodes": 3},
+"clean_water": {"abundance": 0.2, "nodes": 2}
+},
+"hazards": ["rising_tide", "sandstorms", "obsidian_shards"],
+"weather": ["ash_fall", "wind", "clear"],
+"time_of_day_effects": {"night": "sabertooth_hunting", "dusk": "tide_pool_access"},
+"unlock_requirements": {"discover": "jungle_ravines"},
+"campfire_locations": ["shipwreck", "obsidian_cliffs", "hidden_cave_2"],
+"fast_travel_points": ["shipwreck"]
+},
+"steaming_springs": {
+"display_name": "Steaming Springs",
+"description": "Geothermal pools surrounded by mineral terraces. A place of healing and danger.",
+"tier": 2,
+"recommended_level": 2,
+"biome": "geothermal",
+"connections": ["jungle_ravines", "high_caldera_paths"],
+"shortcuts": ["steam_vent_lift", "mineral_bridge"],
+"landmarks": ["healing_pool", "mineral_terraces", "spring_guardian_cave", "hidden_cave_3", "workbench_site"],
+"beast_populations": {
+"ashen_stag": {"count": 1, "herd_size": 2, "respawn_hours": 8},
+"raptor": {"count": 1, "pack_size": 2, "respawn_hours": 4}
+},
+"resources": {
+"medicinal_herb": {"abundance": 1.0, "nodes": 12},
+"clean_water": {"abundance": 1.0, "nodes": 8},
+"obsidian_dust": {"abundance": 0.8, "nodes": 10},
+"fat": {"abundance": 0.4, "nodes": 4},
+"stimulant_root": {"abundance": 0.6, "nodes": 6},
+"magma_gland": {"abundance": 0.1, "nodes": 1}
+},
+"hazards": ["scalding_steam", "unstable_ground", "mineral_gas"],
+"weather": ["steam", "mist", "sulfur_rain"],
+"time_of_day_effects": {"dawn": "healing_pool_potent", "night": "gas_accumulation"},
+"unlock_requirements": {"discover": "jungle_ravines"},
+"campfire_locations": ["mineral_terraces", "hidden_cave_3"],
+"fast_travel_points": ["healing_pool"]
+},
+"lava_fields": {
+"display_name": "Lava Fields",
+"description": "Rivers of molten rock and cooling basalt. The wyrm hunts here.",
+"tier": 3,
+"recommended_level": 3,
+"biome": "volcanic",
+"connections": ["black_sand_coast", "high_caldera_paths"],
+"shortcuts": ["lava_tube", "cooled_crust_path"],
+"landmarks": ["wyrm_lair", "obsidian_forest", "magma_falls", "cooling_crust_bridge", "hidden_cave_4"],
+"beast_populations": {
+"lava_wyrm": {"count": 1, "territory_size": 1, "respawn_hours": 24},
+"sabertooth": {"count": 1, "territory_size": 1, "respawn_hours": 8}
+},
+"resources": {
+"obsidian_chunk": {"abundance": 1.0, "nodes": 15},
+"magma_core": {"abundance": 0.3, "nodes": 3},
+"obsidian_shard": {"abundance": 0.9, "nodes": 12},
+"basalt_head": {"abundance": 1.0, "nodes": 10},
+"volcanic_rock": {"abundance": 1.0, "nodes": 20}
+},
+"hazards": ["lava_flow", "toxic_gas", "sudden_eruption", "heat_exhaustion"],
+"weather": ["ash_storm", "lava_rain", "ember_wind"],
+"time_of_day_effects": {"night": "wyrm_active", "noon": "crust_stable"},
+"unlock_requirements": {"discover": "black_sand_coast"},
+"campfire_locations": ["cooling_crust_bridge", "hidden_cave_4"],
+"fast_travel_points": ["obsidian_forest"]
+},
+"high_caldera_paths": {
+"display_name": "High Caldera Paths",
+"description": "Narrow ridges circling the volcanic peak. Thin air, deadly drops, the signal tower awaits.",
+"tier": 4,
+"recommended_level": 4,
+"biome": "alpine_volcanic",
+"connections": ["steaming_springs", "lava_fields", "signal_tower"],
+"shortcuts": ["ridge_zip_line", "ancient_stairs"],
+"landmarks": ["signal_tower_base", "caldera_rim", "apex_predator_territory", "ancient_shrine", "final_campfire"],
+"beast_populations": {
+"mammoth": {"count": 1, "herd_size": 3, "respawn_hours": 12},
+"ashen_stag": {"count": 1, "herd_size": 2, "respawn_hours": 10}
+},
+"resources": {
+"mammoth_hide": {"abundance": 0.2, "nodes": 1},
+"obsidian_heart": {"abundance": 0.1, "nodes": 1},
+"magma_core": {"abundance": 0.4, "nodes": 2},
+"wyrm_scale": {"abundance": 0.05, "nodes": 1},
+"obsidian_chunk": {"abundance": 0.6, "nodes": 5}
+},
+"hazards": ["altitude_sickness", "falling_rocks", "lightning", "thin_air"],
+"weather": ["blizzard", "ash_blizzard", "clear_cold"],
+"time_of_day_effects": {"dawn": "mammoth_migration", "night": "extreme_cold"},
+"unlock_requirements": {"discover": "steaming_springs", "craft": "grappling_hook"},
+"campfire_locations": ["final_campfire", "ancient_shrine"],
+"fast_travel_points": ["signal_tower_base"]
+},
+"signal_tower": {
+"display_name": "Signal Tower",
+"description": "Ancient structure atop the caldera. Repair it to call for rescue.",
+"tier": 5,
+"recommended_level": 5,
+"biome": "structure",
+"connections": ["high_caldera_paths"],
+"shortcuts": [],
+"landmarks": ["tower_base", "tower_mid", "tower_top", "beacon_chamber"],
+"beast_populations": {
+"mammoth": {"count": 0, "herd_size": 0, "respawn_hours": 0}
+},
+"resources": {},
+"hazards": ["structural_instability", "lightning_strikes", "final_guardian"],
+"weather": ["storm", "ash_cyclone"],
+"time_of_day_effects": {},
+"unlock_requirements": {"craft": "signal_tower_part_3"},
+"campfire_locations": [],
+"fast_travel_points": ["tower_base"]
+}
+}

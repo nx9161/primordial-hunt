@@ -1,0 +1,262 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+name = "crafting_recipes"
+class = "CraftingDatabase"
+
+[resource_data]
+recipes = {
+"spear_basic": {
+"result": "spear_basic",
+"amount": 1,
+"category": "weapon",
+"station": "campfire",
+"craft_time": 5.0,
+"ingredients": {"wood_shaft": 1, "obsidian_shard": 2, "sinew": 1},
+"unlocked_by_default": true
+},
+"spear_barbed": {
+"result": "spear_barbed",
+"amount": 1,
+"category": "weapon",
+"station": "workbench",
+"craft_time": 8.0,
+"ingredients": {"spear_basic": 1, "raptor_claw": 2, "sinew": 2, "obsidian_shard": 3},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_raptor_3"
+},
+"spear_long": {
+"result": "spear_long",
+"amount": 1,
+"category": "weapon",
+"station": "workbench",
+"craft_time": 8.0,
+"ingredients": {"spear_basic": 1, "stag_antler": 1, "wood_shaft": 2, "sinew": 2},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_stag_2"
+},
+"club_basic": {
+"result": "club_basic",
+"amount": 1,
+"category": "weapon",
+"station": "campfire",
+"craft_time": 5.0,
+"ingredients": {"basalt_head": 1, "wood_shaft": 1, "sinew": 2},
+"unlocked_by_default": true
+},
+"club_spiked": {
+"result": "club_spiked",
+"amount": 1,
+"category": "weapon",
+"station": "workbench",
+"craft_time": 10.0,
+"ingredients": {"club_basic": 1, "obsidian_shard": 4, "sabertooth_claw": 2, "sinew": 3},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_sabertooth_2"
+},
+"stone_basic": {
+"result": "stone_basic",
+"amount": 5,
+"category": "ammo",
+"station": "campfire",
+"craft_time": 2.0,
+"ingredients": {"volcanic_rock": 5},
+"unlocked_by_default": true
+},
+"trap_snare": {
+"result": "trap_snare",
+"amount": 1,
+"category": "trap",
+"station": "campfire",
+"craft_time": 3.0,
+"ingredients": {"vine_cord": 2, "wood_stake": 1, "bait": 1},
+"unlocked_by_default": true
+},
+"trap_pit": {
+"result": "trap_pit",
+"amount": 1,
+"category": "trap",
+"station": "workbench",
+"craft_time": 15.0,
+"ingredients": {"wood_stake": 6, "obsidian_shard": 8, "vine_cord": 4, "camouflage": 2},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_mammoth_1"
+},
+"hide_basic": {
+"result": "hide_basic",
+"amount": 1,
+"category": "armor_set",
+"station": "campfire",
+"craft_time": 10.0,
+"ingredients": {"rawhide": 6, "sinew": 3, "fat": 2},
+"unlocked_by_default": true
+},
+"hide_reinforced": {
+"result": "hide_reinforced",
+"amount": 1,
+"category": "armor_set",
+"station": "workbench",
+"craft_time": 15.0,
+"ingredients": {"hide_basic": 1, "bone_plate": 4, "sinew": 5, "raptor_claw": 2},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_raptor_5"
+},
+"hide_light": {
+"result": "hide_light",
+"amount": 1,
+"category": "armor_set",
+"station": "workbench",
+"craft_time": 12.0,
+"ingredients": {"hide_basic": 1, "stag_hide": 3, "vine_cord": 2, "obsidian_dust": 2},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_stag_3"
+},
+"mammoth_hide": {
+"result": "mammoth_hide",
+"amount": 1,
+"category": "armor_set",
+"station": "workbench",
+"craft_time": 30.0,
+"ingredients": {"mammoth_hide": 8, "obsidian_chunk": 6, "sinew": 10, "mammoth_tusk_shard": 4},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_mammoth_3"
+},
+"sabertooth_pelt": {
+"result": "sabertooth_pelt",
+"amount": 1,
+"category": "armor_set",
+"station": "workbench",
+"craft_time": 25.0,
+"ingredients": {"sabertooth_pelt": 2, "magma_gland": 2, "sinew": 6, "obsidian_shard": 4},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_sabertooth_3"
+},
+"wyrm_scale": {
+"result": "wyrm_scale",
+"amount": 1,
+"category": "armor_set",
+"station": "workbench",
+"craft_time": 60.0,
+"ingredients": {"wyrm_scale": 12, "magma_core": 2, "obsidian_heart": 1, "sinew": 15},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_wyrm_1"
+},
+"healing_poultice": {
+"result": "healing_poultice",
+"amount": 3,
+"category": "consumable",
+"station": "campfire",
+"craft_time": 3.0,
+"ingredients": {"medicinal_herb": 2, "clean_water": 1, "fat": 1},
+"unlocked_by_default": true
+},
+"strong_poultice": {
+"result": "strong_poultice",
+"amount": 2,
+"category": "consumable",
+"station": "workbench",
+"craft_time": 5.0,
+"ingredients": {"healing_poultice": 2, "magma_gland": 1, "obsidian_dust": 1},
+"unlocked_by_default": false,
+"unlock_condition": "craft_poultice_10"
+},
+"stamina_brew": {
+"result": "stamina_brew",
+"amount": 3,
+"category": "consumable",
+"station": "campfire",
+"craft_time": 3.0,
+"ingredients": {"stimulant_root": 2, "clean_water": 1, "honey": 1},
+"unlocked_by_default": true
+},
+"fire_resist_tonic": {
+"result": "fire_resist_tonic",
+"amount": 2,
+"category": "consumable",
+"station": "workbench",
+"craft_time": 5.0,
+"ingredients": {"magma_gland": 1, "ashen_stag_horn": 1, "clean_water": 1},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_stag_1"
+},
+"traversal_grappling_hook": {
+"result": "grappling_hook",
+"amount": 1,
+"category": "tool",
+"station": "workbench",
+"craft_time": 10.0,
+"ingredients": {"obsidian_shard": 3, "vine_cord": 5, "bone_hook": 1, "sinew": 3},
+"unlocked_by_default": false,
+"unlock_condition": "discover_caldera"
+},
+"traversal_climbing_claws": {
+"result": "climbing_claws",
+"amount": 1,
+"category": "tool",
+"station": "workbench",
+"craft_time": 8.0,
+"ingredients": {"raptor_claw": 4, "wood_shaft": 2, "sinew": 3, "obsidian_shard": 2},
+"unlocked_by_default": false,
+"unlock_condition": "hunt_raptor_5"
+},
+"traversal_glider": {
+"result": "glider",
+"amount": 1,
+"category": "tool",
+"station": "workbench",
+"craft_time": 15.0,
+"ingredients": {"raptor_feather": 12, "vine_cord": 6, "wood_shaft": 3, "sinew": 4},
+"unlocked_by_default": false,
+"unlock_condition": "discover_high_caldera"
+},
+"campfire_upgrade": {
+"result": "campfire_improved",
+"amount": 1,
+"category": "upgrade",
+"station": "campfire",
+"craft_time": 5.0,
+"ingredients": {"basalt_head": 2, "obsidian_chunk": 1, "sinew": 2},
+"unlocked_by_default": false,
+"unlock_condition": "discover_coast"
+},
+"workbench_build": {
+"result": "workbench",
+"amount": 1,
+"category": "structure",
+"station": "campfire",
+"craft_time": 20.0,
+"ingredients": {"wood_shaft": 10, "basalt_head": 4, "obsidian_chunk": 2, "vine_cord": 4, "sinew": 5},
+"unlocked_by_default": false,
+"unlock_condition": "discover_springs"
+},
+"signal_tower_repair_1": {
+"result": "signal_tower_part_1",
+"amount": 1,
+"category": "quest",
+"station": "workbench",
+"craft_time": 5.0,
+"ingredients": {"obsidian_chunk": 5, "mammoth_tusk_shard": 2, "magma_core": 1, "vine_cord": 3},
+"unlocked_by_default": false,
+"unlock_condition": "reach_tower_base"
+},
+"signal_tower_repair_2": {
+"result": "signal_tower_part_2",
+"amount": 1,
+"category": "quest",
+"station": "workbench",
+"craft_time": 5.0,
+"ingredients": {"wyrm_scale": 3, "obsidian_heart": 1, "magma_core": 2, "sinew": 5},
+"unlocked_by_default": false,
+"unlock_condition": "complete_tower_part_1"
+},
+"signal_tower_repair_3": {
+"result": "signal_tower_part_3",
+"amount": 1,
+"category": "quest",
+"station": "workbench",
+"craft_time": 5.0,
+"ingredients": {"obsidian_heart": 1, "magma_core": 3, "wyrm_fang": 2, "mammoth_heart": 1},
+"unlocked_by_default": false,
+"unlock_condition": "complete_tower_part_2"
+}
+}

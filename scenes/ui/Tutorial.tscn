@@ -1,0 +1,94 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/ui/Tutorial.gd" id="1_tutorial_script"]
+
+[node name="Tutorial" type="Control"]
+script = ExtResource("1_tutorial_script")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 4
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -400
+offset_top = -250
+offset_right = 400
+offset_bottom = 250
+
+	[node name="Title" type="Label" parent="Panel"]
+	anchors_preset = 6
+	anchor_right = 1.0
+	offset_left = 20
+	offset_top = 20
+	offset_right = -20
+	offset_bottom = -460
+	text = "CONTROLS"
+	horizontal_alignment = 1
+	custom_font_sizes/font_size = 28
+	custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+
+	[node name="ControlsList" type="ScrollContainer" parent="Panel"]
+	anchors_preset = 15
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = 20
+	offset_top = 70
+	offset_right = -20
+	offset_bottom = -80
+	grow_horizontal = 2
+	grow_vertical = 2
+	
+		[node name="VBoxContainer" type="VBoxContainer" parent="ControlsList"]
+		anchors_preset = 15
+		anchor_right = 1.0
+		anchor_bottom = 1.0
+		grow_horizontal = 2
+		grow_vertical = 2
+		theme_override_constants/separation = 10
+		
+			# Keyboard/Mouse
+			[node name="KBMHeader" type="Label" parent="VBoxContainer"]
+			text = "KEYBOARD / MOUSE"
+			custom_font_sizes/font_size = 18
+			custom_font_colors/font_color = Color(1, 0.7, 0.3, 1)
+			
+			[node name="KBMGrid" type="GridContainer" parent="VBoxContainer"]
+			columns = 2
+			theme_override_constants/h_separation = 20
+			theme_override_constants/v_separation = 8
+			
+			# Gamepad
+			[node name="GPHeader" type="Label" parent="VBoxContainer"]
+			text = "GAMEPAD"
+			custom_font_sizes/font_size = 18
+			custom_font_colors/font_color = Color(1, 0.7, 0.3, 1)
+			
+			[node name="GPGrid" type="GridContainer" parent="VBoxContainer"]
+			columns = 2
+			theme_override_constants/h_separation = 20
+			theme_override_constants/v_separation = 8
+
+	[node name="CloseBtn" type="Button" parent="Panel"]
+	anchors_preset = 8
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = -120
+	offset_top = -50
+	offset_right = -20
+	offset_bottom = -10
+	text = "GOT IT"
+	custom_font_sizes/font_size = 18

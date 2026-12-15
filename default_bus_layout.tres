@@ -1,0 +1,45 @@
+[gd_resource type="AudioBusLayout" format=3]
+
+[resource]
+buses = [
+{
+"name": "Master",
+"volume_db": 0.0,
+"mute": false,
+"solo": false,
+"bypass_fx": false,
+"effects": []
+},
+{
+"name": "Music",
+"volume_db": 0.0,
+"mute": false,
+"solo": false,
+"bypass_fx": false,
+"effects": []
+},
+{
+"name": "SFX",
+"volume_db": 0.0,
+"mute": false,
+"solo": false,
+"bypass_fx": false,
+"effects": []
+},
+{
+"name": "Ambient",
+"volume_db": 0.0,
+"mute": false,
+"solo": false,
+"bypass_fx": false,
+"effects": []
+},
+{
+"name": "Voice",
+"volume_db": 0.0,
+"mute": false,
+"solo": false,
+"bypass_fx": false,
+"effects": []
+}
+]

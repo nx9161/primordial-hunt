@@ -1,0 +1,130 @@
+[gd_scene load_steps=3 format=3
+
+[ext_resource type="Script" path="res://scripts/ui/TitleScreen.gd" id="1_title_script"]
+[ext_resource type="Texture2D" path="res://resources/textures/title_bg.png" id="2_bg"]
+
+[node name="TitleScreen" type="Control"]
+script = ExtResource("1_title_script")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+stretch_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Content" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+theme_override_constants/separation = 20
+
+	[node name="Title" type="Label" parent="Content"]
+	text = "PRIMORDIAL HUNT"
+	horizontal_alignment = 1
+	vertical_alignment = 1
+	autowrap_mode = 0
+	custom_font_sizes/font_size = 72
+	custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+	custom_font_colors/font_outline_color = Color(0.1, 0.05, 0.02, 1)
+	custom_font_colors/font_outline_size = 3
+
+	[node name="Subtitle" type="Label" parent="Content"]
+	text = "Stalk. Survive. Signal."
+	horizontal_alignment = 1
+	custom_font_sizes/font_size = 24
+	custom_font_colors/font_color = Color(0.9, 0.7, 0.5, 1)
+	custom_font_colors/font_outline_color = Color(0.1, 0.05, 0.02, 1)
+	custom_font_colors/font_outline_size = 2
+
+	[node name="Spacer" type="Control" parent="Content"]
+	custom_minimum_size = Vector2(0, 60)
+
+	[node name="Menu" type="VBoxContainer" parent="Content"]
+	alignment = 2
+	theme_override_constants/separation = 15
+	
+		[node name="NewGameBtn" type="Button" parent="Menu"]
+		text = "NEW HUNT"
+		custom_minimum_size = Vector2(300, 50)
+		custom_font_sizes/font_size = 22
+		
+		[node name="ContinueBtn" type="Button" parent="Menu"]
+		text = "CONTINUE"
+		custom_minimum_size = Vector2(300, 50)
+		custom_font_sizes/font_size = 22
+		disabled = true
+		
+		[node name="SettingsBtn" type="Button" parent="Menu"]
+		text = "SETTINGS"
+		custom_minimum_size = Vector2(300, 50)
+		custom_font_sizes/font_size = 22
+		
+		[node name="CreditsBtn" type="Button" parent="Menu"]
+		text = "CREDITS"
+		custom_minimum_size = Vector2(300, 50)
+		custom_font_sizes/font_size = 22
+		
+		[node name="QuitBtn" type="Button" parent="Menu"]
+		text = "QUIT"
+		custom_minimum_size = Vector2(300, 50)
+		custom_font_sizes/font_size = 22
+
+	[node name="Version" type="Label" parent="Content"]
+	text = "v1.0.0"
+	horizontal_alignment = 1
+	custom_font_sizes/font_size = 14
+	custom_font_colors/font_color = Color(0.6, 0.5, 0.4, 0.7)
+
+[node name="SaveInfo" type="HBoxContainer" parent="."]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -400
+offset_top = 20
+offset_right = -20
+offset_bottom = -20
+alignment = 2
+visible = false
+theme_override_constants/separation = 10
+
+	[node name="SaveSlot" type="PanelContainer" parent="SaveInfo"]
+	custom_minimum_size = Vector2(360, 120)
+	
+		[node name="SaveDetails" type="VBoxContainer" parent="SaveSlot"]
+		theme_override_constants/separation = 5
+		
+			[node name="RegionLabel" type="Label" parent="SaveDetails"]
+			text = "Region: Jungle Ravines"
+			custom_font_sizes/font_size = 16
+			custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+			
+			[node name="ProgressLabel" type="Label" parent="SaveDetails"]
+			text = "Tower: 23% | Beasts: 2/6"
+			custom_font_sizes/font_size = 14
+			custom_font_colors/font_color = Color(0.8, 0.7, 0.6, 1)
+			
+			[node name="PlaytimeLabel" type="Label" parent="SaveDetails"]
+			text = "Playtime: 2h 34m"
+			custom_font_sizes/font_size = 14
+			custom_font_colors/font_color = Color(0.7, 0.6, 0.5, 1)

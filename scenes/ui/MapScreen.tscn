@@ -1,0 +1,142 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/ui/MapScreen.gd" id="1_map_script"]
+
+[node name="MapScreen" type="Control"]
+script = ExtResource("1_map_script")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.05, 0.95)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50
+offset_top = 50
+offset_right = -50
+offset_bottom = -50
+grow_horizontal = 2
+grow_vertical = 2
+
+	[node name="Header" type="HBoxContainer" parent="Panel"]
+	anchors_preset = 6
+	anchor_right = 1.0
+	offset_left = 20
+	offset_top = 20
+	offset_right = -20
+	offset_bottom = -800
+	alignment = 2
+	theme_override_constants/separation = 20
+	
+		[node name="Title" type="Label" parent="Header"]
+		text = "ISLAND MAP"
+		horizontal_alignment = 1
+		custom_font_sizes/font_size = 28
+		custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+		
+		[node name="RegionTabs" type="TabBar" parent="Header"]
+		tabs = ["Jungle Ravines", "Black Sand Coast", "Steaming Springs", "Lava Fields", "High Caldera", "Signal Tower"]
+		min_width = 600
+	
+	[node name="MapContainer" type="PanelContainer" parent="Panel"]
+	anchors_preset = 15
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = 20
+	offset_top = 80
+	offset_right = -20
+	offset_bottom = -100
+	grow_horizontal = 2
+	grow_vertical = 2
+	
+		[node name="MapTexture" type="TextureRect" parent="MapContainer"]
+		anchors_preset = 15
+		anchor_right = 1.0
+		anchor_bottom = 1.0
+		grow_horizontal = 2
+		grow_vertical = 2
+		stretch_mode = 1
+		mouse_filter = 1  # Pass
+	
+		[node name="MarkersLayer" type="Control" parent="MapContainer"]
+		anchors_preset = 15
+		anchor_right = 1.0
+		anchor_bottom = 1.0
+		grow_horizontal = 2
+		grow_vertical = 2
+		mouse_filter = 0  # Ignore
+		
+			# Markers added dynamically
+	
+	[node name="Legend" type="HBoxContainer" parent="Panel"]
+	anchors_preset = 8
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = -700
+	offset_top = -80
+	offset_right = -20
+	offset_bottom = -20
+	alignment = 3
+	theme_override_constants/separation = 20
+	
+		[node name="LegendItem1" type="HBoxContainer" parent="Legend"]
+		theme_override_constants/separation = 5
+		[node name="Icon" type="TextureRect" parent="LegendItem1"]
+		custom_minimum_size = Vector2(16, 16)
+		[node name="Label" type="Label" parent="LegendItem1"]
+		text = "Campfire"
+		custom_font_sizes/font_size = 14
+		
+		[node name="LegendItem2" type="HBoxContainer" parent="Legend"]
+		theme_override_constants/separation = 5
+		[node name="Icon" type="TextureRect" parent="LegendItem2"]
+		custom_minimum_size = Vector2(16, 16)
+		[node name="Label" type="Label" parent="LegendItem2"]
+		text = "Fast Travel"
+		custom_font_sizes/font_size = 14
+		
+		[node name="LegendItem3" type="HBoxContainer" parent="Legend"]
+		theme_override_constants/separation = 5
+		[node name="Icon" type="TextureRect" parent="LegendItem3"]
+		custom_minimum_size = Vector2(16, 16)
+		[node name="Label" type="Label" parent="LegendItem3"]
+		text = "Beast Territory"
+		custom_font_sizes/font_size = 14
+		
+		[node name="LegendItem4" type="HBoxContainer" parent="Legend"]
+		theme_override_constants/separation = 5
+		[node name="Icon" type="TextureRect" parent="LegendItem4"]
+		custom_minimum_size = Vector2(16, 16)
+		[node name="Label" type="Label" parent="LegendItem4"]
+		text = "Player"
+		custom_font_sizes/font_size = 14
+		
+		[node name="LegendItem5" type="HBoxContainer" parent="Legend"]
+		theme_override_constants/separation = 5
+		[node name="Icon" type="TextureRect" parent="LegendItem5"]
+		custom_minimum_size = Vector2(16, 16)
+		[node name="Label" type="Label" parent="LegendItem5"]
+		text = "Signal Tower"
+		custom_font_sizes/font_size = 14
+
+	[node name="CloseBtn" type="Button" parent="Panel"]
+	anchors_preset = 8
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = -120
+	offset_top = -50
+	offset_right = -20
+	offset_bottom = -10
+	text = "CLOSE MAP"
+	custom_font_sizes/font_size = 18

@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3
+
+[ext_resource type="Script" path="res://scripts/player/Player.gd" id="1_player_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/PlayerCamera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/player/WeaponHolder.tscn" id="3_weapon"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("1_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("2_mesh")
+material_override = SubResource("3_material")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.7, 0)
+
+[node name="PlayerCamera" type="Node3D" parent="CameraPivot"]
+node = ExtResource("2_camera")
+
+[node name="WeaponHolder" type="Node3D" parent="."]
+position = Vector3(0, 1.5, 0)
+node = ExtResource("3_weapon")
+
+[node name="HitboxArea" type="Area3D" parent="."]
+monitoring = false
+monitorable = true
+collision_layer = 2
+collision_mask = 1
+	[node name="HitboxShape" type="CollisionShape3D" parent="HitboxArea"]
+	shape = SubResource("4_hitbox_shape")
+
+[node name="HurtboxArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 1
+collision_mask = 2
+	[node name="HurtboxShape" type="CollisionShape3D" parent="HurtboxArea"]
+	shape = SubResource("5_hurtbox_shape")
+
+[node name="FootstepEmitter" type="Node3D" parent="."]
+position = Vector3(0, 0.1, 0)
+
+[node name="LandingEmitter" type="Node3D" parent="."]
+position = Vector3(0, 0.1, 0)
+
+[sub_resource type="CapsuleShape3D" id="1_shape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="2_mesh"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="3_material"]
+albedo_color = Color(0.8, 0.6, 0.4)
+
+[sub_resource type="CapsuleShape3D" id="4_hitbox_shape"]
+radius = 0.5
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="5_hurtbox_shape"]
+radius = 0.45
+height = 1.7

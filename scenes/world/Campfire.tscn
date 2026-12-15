@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/world/Campfire.gd" id="1_campfire_script"]
+
+[node name="Campfire" type="StaticBody3D"]
+script = ExtResource("1_campfire_script")
+
+[node name="FireParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 50
+lifetime = 1.5
+one_shot = false
+pre_process_time = 0.0
+speed_scale = 1.0
+local_coords = false
+process_material = SubResource("1_particle_mat")
+draw_pass1 = 1
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_energy = 2.0
+light_color = Color(1.0, 0.5, 0.2)
+omni_range = 8.0
+omni_attenuation = 1.0
+light_projector = SubResource("2_light_proj")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+collision_layer = 3
+collision_mask = 1
+	[node name="InteractionShape" type="CollisionShape3D" parent="InteractionArea"]
+	shape = SubResource("3_interaction_shape")
+
+[node name="CookingArea" type="Area3D" parent="."]
+monitoring = false
+monitorable = false
+	[node name="CookingShape" type="CollisionShape3D" parent="CookingArea"]
+	shape = SubResource("4_cooking_shape")
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="."]
+bus = "Ambient"
+stream = SubResource("5_audio_stream")
+autoplay = false
+
+[sub_resource type="StandardMaterial3D" id="1_particle_mat"]
+shading_mode = 2  # Unshaded
+transparency = 1  # Add
+blend_mode = 1  # Add
+albedo_color = Color(1.0, 0.5, 0.1)
+
+[sub_resource type="LightProjector" id="2_light_proj"]
+texture = SubResource("6_falloff")
+
+[sub_resource type="Texture2D" id="6_falloff"]
+# Would be a gradient texture
+
+[sub_resource type="SphereShape3D" id="3_interaction_shape"]
+radius = 2.5
+
+[sub_resource type="CylinderShape3D" id="4_cooking_shape"]
+radius = 1.5
+height = 0.5
+
+[sub_resource type="AudioStreamMP3" id="5_audio_stream"]
+# Would be a fire crackling sound

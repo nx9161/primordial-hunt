@@ -1,0 +1,219 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+name = "beast_data"
+class = "BeastDatabase"
+
+[resource_data]
+beasts = {
+"raptor": {
+"display_name": "Ashen Raptor",
+"description": "Swift pack hunters with feathered crests. They coordinate flanking attacks and flee when outnumbered.",
+"tier": 1,
+"health": 80,
+"stamina": 100,
+"speed": 8.0,
+"turn_speed": 12.0,
+"damage": 15,
+"poise": 20,
+"weak_points": ["head", "throat"],
+"resistances": {"fire": 0.5, "bleed": 1.2},
+"behaviors": ["pack_hunt", "flank", "hit_and_run", "flee_when_outnumbered"],
+"tells": {
+"idle": "Head bobbing, feather ruffling",
+"alert": "Low chirps, head tilting, tail stiff",
+"charge": "Screech, wings mantle, rear leg tense",
+"bite": "Head pull back, throat expose",
+"flee": "High trill, turn tail, sprint"
+},
+"enraged_threshold": 0.3,
+"enraged_modifiers": {"speed": 1.3, "damage": 1.5, "poise": 0.5},
+"escape_health_threshold": 0.15,
+"loot_table": [
+{"item": "raptor_feather", "chance": 0.8, "min": 1, "max": 3},
+{"item": "raptor_claw", "chance": 0.6, "min": 1, "max": 2},
+{"item": "raptor_meat", "chance": 1.0, "min": 2, "max": 4},
+{"item": "raptor_eye", "chance": 0.15, "min": 1, "max": 1}
+],
+"tracking_signs": [
+{"type": "footprint", "freshness_hours": 4, "description": "Three-toed prints, claw marks visible"},
+{"type": "droppings", "freshness_hours": 6, "description": "White-streaked, bone fragments"},
+{"type": "broken_foliage", "freshness_hours": 3, "description": "Ferns snapped at knee height"},
+{"type": "blood_trail", "freshness_hours": 2, "description": "Bright red, sparse drops"},
+{"type": "call", "range": 80, "description": "Sharp barking chirps"}
+],
+"animations": ["idle", "walk", "run", "charge", "bite", "pounce", "flank", "stagger", "flee", "death", "eat", "sleep"],
+"size": "medium",
+"mass": 60
+},
+"mammoth": {
+"display_name": "Obsidian Mammoth",
+"description": "Colossal herbivore with volcanic glass tusks. Territorial and devastating when provoked.",
+"tier": 3,
+"health": 800,
+"stamina": 300,
+"speed": 4.0,
+"turn_speed": 2.0,
+"damage": 60,
+"poise": 200,
+"weak_points": ["eye", "trunk_base", "rear_flank"],
+"resistances": {"fire": 0.2, "impact": 0.5, "bleed": 0.7},
+"behaviors": ["territorial", "charge", "trunk_sweep", "stomp", "dust_cloud", "protect_herd"],
+"tells": {
+"idle": "Slow sway, trunk testing air, low rumble",
+"alert": "Ears fan, trunk raised, trumpeting",
+"charge": "Head low, tusks forward, ground shake",
+"trunk_sweep": "Trunk coil, body pivot",
+"stomp": "Rear weight shift, leg raise",
+"enraged": "Tusks glow, dust vortex, roar",
+"flee": "Rare - only when herd threatened"
+},
+"enraged_threshold": 0.4,
+"enraged_modifiers": {"speed": 1.2, "damage": 1.4, "poise": 2.0, "fire_aura": true},
+"escape_health_threshold": 0.1,
+"loot_table": [
+{"item": "mammoth_tusk_shard", "chance": 0.7, "min": 2, "max": 4},
+{"item": "mammoth_hide", "chance": 1.0, "min": 6, "max": 10},
+{"item": "mammoth_meat", "chance": 1.0, "min": 15, "max": 25},
+{"item": "obsidian_chunk", "chance": 0.5, "min": 3, "max": 6},
+{"item": "mammoth_heart", "chance": 0.1, "min": 1, "max": 1}
+],
+"tracking_signs": [
+{"type": "footprint", "freshness_hours": 12, "description": "Massive circular prints, 1m diameter"},
+{"type": "droppings", "freshness_hours": 24, "description": "Huge fibrous mounds, steaming"},
+{"type": "broken_foliage", "freshness_hours": 8, "description": "Trees uprooted, bark stripped"},
+{"type": "blood_trail", "freshness_hours": 6, "description": "Dark, thick pools"},
+{"type": "call", "range": 300, "description": "Deep infrasonic rumble felt in chest"}
+],
+"animations": ["idle", "walk", "charge", "trunk_sweep", "stomp", "rear_up", "stagger", "enraged", "death", "dust_bathe", "sleep"],
+"size": "colossal",
+"mass": 6000
+},
+"sabertooth": {
+"display_name": "Ember Sabertooth",
+"description": "Solitary ambush predator with magma-glowing canines. Stalk, pounce, and rend.",
+"tier": 2,
+"health": 250,
+"stamina": 180,
+"speed": 7.0,
+"turn_speed": 8.0,
+"damage": 35,
+"poise": 60,
+"weak_points": ["eyes", "lower_jaw", "hindquarters"],
+"resistances": {"fire": 0.0, "bleed": 1.0},
+"behaviors": ["stalk", "ambush", "pounce", "rend", "drag_kill", "territorial_roar"],
+"tells": {
+"idle": "Tail twitch, whisker flex, silent",
+"stalk": "Belly low, ears flat, paw placement precise",
+"alert": "Ears forward, low growl, pupil dilation",
+"pounce": "Haunch bunch, whiskers forward, silent launch",
+"rend": "Head shake, claws extend, magma drool",
+"enraged": "Fur ignites, roaring, area denial",
+"flee": "Smoke trail, bounding retreat"
+},
+"enraged_threshold": 0.25,
+"enraged_modifiers": {"speed": 1.4, "damage": 1.6, "fire_trail": true, "poise": 0.7},
+"escape_health_threshold": 0.2,
+"loot_table": [
+{"item": "sabertooth_fang", "chance": 0.8, "min": 1, "max": 2},
+{"item": "sabertooth_pelt", "chance": 1.0, "min": 1, "max": 2},
+{"item": "sabertooth_meat", "chance": 1.0, "min": 4, "max": 6},
+{"item": "magma_gland", "chance": 0.3, "min": 1, "max": 2},
+{"item": "sabertooth_claw", "chance": 0.5, "min": 2, "max": 4}
+],
+"tracking_signs": [
+{"type": "footprint", "freshness_hours": 6, "description": "Large padded prints, retractable claw marks"},
+{"type": "droppings", "freshness_hours": 8, "description": "Hair-filled, charred odor"},
+{"type": "broken_foliage", "freshness_hours": 4, "description": "Branches broken at shoulder height"},
+{"type": "blood_trail", "freshness_hours": 3, "description": "Hot droplets, steam rising"},
+{"type": "call", "range": 120, "description": "Deep coughing roar, echoes"}
+],
+"animations": ["idle", "stalk", "walk", "run", "pounce", "rend", "drag", "stagger", "enraged", "flee", "death", "groom", "sleep"],
+"size": "large",
+"mass": 350
+},
+"lava_wyrm": {
+"display_name": "Lava Wyrm",
+"description": "Serpentine apex predator swimming through magma. Emerges to drag prey into the molten rock.",
+"tier": 4,
+"health": 1200,
+"stamina": 400,
+"speed": 6.0,
+"turn_speed": 3.0,
+"damage": 80,
+"poise": 300,
+"weak_points": ["mouth_interior", "cooling_vents", "eyes"],
+"resistances": {"fire": 0.0, "heat": 0.0, "impact": 0.3, "bleed": 0.5},
+"behaviors": ["magma_swim", "erupt", "drag_under", "magma_spray", "tunnel_collapse", "territorial"],
+"tells": {
+"idle": "Magma ripples, vent steam, subtle glow",
+"alert": "Surface bulge, increased venting",
+"erupt": "Ground fracture, steam geyser, roar",
+"bite": "Jaws unhinge, magma surge",
+"drag": "Coils tighten, steam scream",
+"enraged": "Full body magma armor, volcanic bombs",
+"flee": "Rapid submerge, tunnel collapse"
+},
+"enraged_threshold": 0.35,
+"enraged_modifiers": {"damage": 1.5, "magma_armor": true, "area_denial": true, "speed": 0.8},
+"escape_health_threshold": 0.05,
+"loot_table": [
+{"item": "wyrm_scale", "chance": 1.0, "min": 8, "max": 12},
+{"item": "wyrm_fang", "chance": 0.6, "min": 2, "max": 4},
+{"item": "magma_core", "chance": 0.4, "min": 1, "max": 2},
+{"item": "obsidian_heart", "chance": 0.2, "min": 1, "max": 1},
+{"item": "wyrm_meat", "chance": 1.0, "min": 20, "max": 30}
+],
+"tracking_signs": [
+{"type": "footprint", "freshness_hours": 0, "description": "No prints - magma tunnels"},
+{"type": "droppings", "freshness_hours": 2, "description": "Cooling magma bombs, glass shards"},
+{"type": "broken_foliage", "freshness_hours": 1, "description": "Ground fractures, vent holes"},
+{"type": "blood_trail", "freshness_hours": 0.5, "description": "Instantly vaporizes"},
+{"type": "call", "range": 500, "description": "Seismic vibration, heard in bones"}
+],
+"animations": ["idle", "swim", "erupt", "bite", "drag", "coil", "stagger", "enraged", "submerge", "death"],
+"size": "colossal",
+"mass": 8000
+},
+"ashen_stag": {
+"display_name": "Ashen Stag",
+"description": "Graceful herbivore with obsidian antlers. Swift, alert, and dangerous when cornered.",
+"tier": 1,
+"health": 120,
+"stamina": 200,
+"speed": 10.0,
+"turn_speed": 10.0,
+"damage": 20,
+"poise": 30,
+"weak_points": ["heart", "neck", "antler_base"],
+"resistances": {"fire": 0.6, "bleed": 1.0},
+"behaviors": ["graze", "herd", "flee", "antler_charge", "stomp", "signal_herd"],
+"tells": {
+"idle": "Grazing, ear rotation, antler scrape",
+"alert": "Head high, stomp, sharp bark",
+"flee": "White tail flash, bounding",
+"charge": "Antlers lowered, paw ground, snort",
+"stomp": "Rear up, forelegs strike",
+"enraged": "Antlers ignite, herd defense"
+},
+"enraged_threshold": 0.5,
+"enraged_modifiers": {"speed": 1.2, "damage": 1.3, "fire_antlers": true},
+"escape_health_threshold": 0.3,
+"loot_table": [
+{"item": "stag_antler", "chance": 0.9, "min": 1, "max": 2},
+{"item": "stag_hide", "chance": 1.0, "min": 2, "max": 4},
+{"item": "stag_meat", "chance": 1.0, "min": 6, "max": 10},
+{"item": "obsidian_dust", "chance": 0.4, "min": 2, "max": 5}
+],
+"tracking_signs": [
+{"type": "footprint", "freshness_hours": 5, "description": "Cloven hoof, delicate for size"},
+{"type": "droppings", "freshness_hours": 8, "description": "Pellets, ash-coated"},
+{"type": "broken_foliage", "freshness_hours": 4, "description": "Browsed branches at head height"},
+{"type": "blood_trail", "freshness_hours": 3, "description": "Bright, regular drops"},
+{"type": "call", "range": 100, "description": "Sharp bark, then silence"}
+],
+"animations": ["idle", "graze", "walk", "run", "bound", "charge", "stomp", "stagger", "enraged", "death", "drink", "sleep"],
+"size": "large",
+"mass": 250
+}
+}

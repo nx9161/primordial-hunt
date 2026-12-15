@@ -1,0 +1,176 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/ui/Inventory.gd" id="1_inv_script"]
+
+[node name="Inventory" type="Control"]
+script = ExtResource("1_inv_script")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.05, 0.95)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 4
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -450
+offset_top = -300
+offset_right = 450
+offset_bottom = 300
+
+	[node name="Header" type="HBoxContainer" parent="Panel"]
+	anchors_preset = 6
+	anchor_right = 1.0
+	offset_left = 20
+	offset_top = 20
+	offset_right = -20
+	offset_bottom = -560
+	alignment = 2
+	theme_override_constants/separation = 20
+	
+		[node name="Title" type="Label" parent="Header"]
+		text = "INVENTORY"
+		horizontal_alignment = 1
+		custom_font_sizes/font_size = 28
+		custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+		
+		[node name="WeightInfo" type="Label" parent="Header"]
+		text = "Weight: 12.5 / 50.0"
+		custom_font_sizes/font_size = 16
+		horizontal_alignment = 3
+		custom_font_colors/font_color = Color(0.8, 0.7, 0.6, 1)
+	
+	[node name="Content" type="HBoxContainer" parent="Panel"]
+	anchors_preset = 15
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = 20
+	offset_top = 80
+	offset_right = -20
+	offset_bottom = -80
+	grow_horizontal = 2
+	grow_vertical = 2
+	
+		[node name="Categories" type="VBoxContainer" parent="Content"]
+		custom_minimum_size = Vector2(150, 0)
+		size_flags_horizontal = 1
+		theme_override_constants/separation = 5
+		
+			[node name="AllBtn" type="Button" parent="Categories"]
+			text = "ALL"
+			custom_font_sizes/font_size = 16
+			
+			[node name="WeaponsBtn" type="Button" parent="Categories"]
+			text = "WEAPONS"
+			custom_font_sizes/font_size = 16
+			
+			[node name="ArmorBtn" type="Button" parent="Categories"]
+			text = "ARMOR"
+			custom_font_sizes/font_size = 16
+			
+			[node name="MaterialsBtn" type="Button" parent="Categories"]
+			text = "MATERIALS"
+			custom_font_sizes/font_size = 16
+			
+			[node name="ConsumablesBtn" type="Button" parent="Categories"]
+			text = "CONSUMABLES"
+			custom_font_sizes/font_size = 16
+			
+			[node name="ToolsBtn" type="Button" parent="Categories"]
+			text = "TOOLS"
+			custom_font_sizes/font_size = 16
+			
+			[node name="QuestBtn" type="Button" parent="Categories"]
+			text = "QUEST"
+			custom_font_sizes/font_size = 16
+	
+		[node name="ItemGrid" type="ScrollContainer" parent="Content"]
+		custom_minimum_size = Vector2(500, 0)
+		size_flags_horizontal = 3
+		
+			[node name="GridContainer" type="GridContainer" parent="ItemGrid"]
+			anchors_preset = 15
+			anchor_right = 1.0
+			anchor_bottom = 1.0
+			grow_horizontal = 2
+			grow_vertical = 2
+			columns = 6
+			theme_override_constants/h_separation = 10
+			theme_override_constants/v_separation = 10
+	
+		[node name="ItemDetail" type="PanelContainer" parent="Content"]
+		custom_minimum_size = Vector2(280, 0)
+		size_flags_horizontal = 1
+		
+			[node name="DetailVBox" type="VBoxContainer" parent="ItemDetail"]
+			anchors_preset = 15
+			anchor_right = 1.0
+			anchor_bottom = 1.0
+			grow_horizontal = 2
+			grow_vertical = 2
+			theme_override_constants/separation = 10
+			
+				[node name="DetailIcon" type="TextureRect" parent="DetailVBox"]
+				custom_minimum_size = Vector2(128, 128)
+				stretch_mode = 1
+				
+				[node name="DetailName" type="Label" parent="DetailVBox"]
+				text = "Select an item"
+				custom_font_sizes/font_size = 20
+				horizontal_alignment = 1
+				autowrap_mode = 1
+				custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+				
+				[node name="DetailDesc" type="Label" parent="DetailVBox"]
+				text = ""
+				custom_font_sizes/font_size = 14
+				horizontal_alignment = 1
+				autowrap_mode = 1
+				custom_font_colors/font_color = Color(0.8, 0.7, 0.6, 1)
+				
+				[node name="DetailStats" type="VBoxContainer" parent="DetailVBox"]
+				theme_override_constants/separation = 3
+				
+				[node name="DetailActions" type="HBoxContainer" parent="DetailVBox"]
+				alignment = 2
+				theme_override_constants/separation = 10
+				
+					[node name="EquipBtn" type="Button" parent="DetailActions"]
+					text = "EQUIP"
+					custom_minimum_size = Vector2(100, 40)
+					custom_font_sizes/font_size = 16
+					disabled = true
+					
+					[node name="UseBtn" type="Button" parent="DetailActions"]
+					text = "USE"
+					custom_minimum_size = Vector2(100, 40)
+					custom_font_sizes/font_size = 16
+					disabled = true
+					
+					[node name="DropBtn" type="Button" parent="DetailActions"]
+					text = "DROP"
+					custom_minimum_size = Vector2(100, 40)
+					custom_font_sizes/font_size = 16
+					disabled = true
+
+	[node name="CloseBtn" type="Button" parent="Panel"]
+	anchors_preset = 8
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = -120
+	offset_top = -50
+	offset_right = -20
+	offset_bottom = -10
+	text = "CLOSE"
+	custom_font_sizes/font_size = 18

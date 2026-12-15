@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Primordial Hunt - A prehistoric hunting and survival action game">
+    <meta name="theme-color" content="#1a0f12">
+    <title>Primordial Hunt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0d080e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        #game-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d080e 0%, #1a0f12 50%, #2d1b2e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .game-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #f5e8d0;
+            text-shadow: 0 0 20px rgba(255, 120, 50, 0.5), 0 4px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            font-family: 'Georgia', serif;
+        }
+        .game-subtitle {
+            font-size: 1.2rem;
+            color: #a88458;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+        .loading-bar-container {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff7832, #ffaa33, #ff7832);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .loading-text {
+            color: #886644;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+        .controls-hint {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 170, 51, 0.2);
+            max-width: 400px;
+            text-align: left;
+        }
+        .controls-hint h3 {
+            color: #ffaa33;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .controls-hint .control-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .controls-hint .control-row:last-child {
+            border-bottom: none;
+        }
+        .controls-hint .key {
+            background: rgba(255, 170, 51, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #ffcc88;
+        }
+        .controls-hint .action {
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+        .version-info {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.7rem;
+            font-family: monospace;
+        }
+        .fullscreen-btn {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #ff7832, #cc5500);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 100;
+        }
+        .fullscreen-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(255, 120, 50, 0.4);
+        }
+        .fullscreen-btn:active {
+            transform: scale(0.98);
+        }
+        @media (max-width: 768px) {
+            .game-title { font-size: 2rem; }
+            .controls-hint { display: none; }
+            .loading-bar-container { width: 90vw; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="game-title">PRIMORDIAL HUNT</div>
+        <div class="game-subtitle">Stalk · Survive · Signal</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loadingBar"></div>
+        </div>
+        <div class="loading-text" id="loadingText">Initializing...</div>
+        <div class="controls-hint">
+            <h3>Controls</h3>
+            <div class="control-row"><span class="action">Move</span><span class="key">WASD</span></div>
+            <div class="control-row"><span class="action">Camera</span><span class="key">Mouse</span></div>
+            <div class="control-row"><span class="action">Sprint</span><span class="key">Shift</span></div>
+            <div class="control-row"><span class="action">Dodge</span><span class="key">Space</span></div>
+            <div class="control-row"><span class="action">Light Attack</span><span class="key">LMB</span></div>
+            <div class="control-row"><span class="action">Heavy Attack</span><span class="key">RMB</span></div>
+            <div class="control-row"><span class="action">Throw</span><span class="key">Q</span></div>
+            <div class="control-row"><span class="action">Lock On</span><span class="key">Shift</span></div>
+            <div class="control-row"><span class="action">Crouch/Track</span><span class="key">Ctrl</span></div>
+            <div class="control-row"><span class="action">Interact</span><span class="key">E</span></div>
+            <div class="control-row"><span class="action">Quick Heal</span><span class="key">F</span></div>
+            <div class="control-row"><span class="action">Pause</span><span class="key">Esc</span></div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <canvas id="canvas" tabindex="0"></canvas>
+    </div>
+
+    <button class="fullscreen-btn" id="fullscreenBtn">Fullscreen</button>
+    <div class="version-info">Primordial Hunt v1.0.0</div>
+
+    <script>
+        // Loading screen management
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingBar = document.getElementById('loadingBar');
+        const loadingText = document.getElementById('loadingText');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const canvas = document.getElementById('canvas');
+
+        // Loading messages
+        const loadingMessages = [
+            'Initializing engine...',
+            'Loading game data...',
+            'Spawning beasts...',
+            'Growing jungle...',
+            'Igniting volcanoes...',
+            'Sharpening spears...',
+            'Ready to hunt!'
+        ];
+
+        let currentMessage = 0;
+        const messageInterval = setInterval(() => {
+            currentMessage = (currentMessage + 1) % loadingMessages.length;
+            loadingText.textContent = loadingMessages[currentMessage];
+        }, 1500);
+
+        // Fullscreen handling
+        fullscreenBtn.addEventListener('click', async () => {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                    fullscreenBtn.textContent = 'Exit Fullscreen';
+                } else {
+                    await document.exitFullscreen();
+                    fullscreenBtn.textContent = 'Fullscreen';
+                }
+            } catch (err) {
+                console.warn('Fullscreen failed:', err);
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                fullscreenBtn.textContent = 'Fullscreen';
+            }
+        });
+
+        // Canvas focus
+        canvas.addEventListener('click', () => {
+            canvas.focus();
+        });
+
+        // Godot engine loading
+        const moduleUrl = 'index.js'; // Will be replaced by Godot
+        
+        // We'll use the standard Godot HTML5 loading approach
+        const script = document.createElement('script');
+        script.src = 'index.js';
+        script.onload = () => {
+            // Godot engine loaded
+            const config = {
+                canvas: canvas,
+                onProgress: (progress) => {
+                    loadingBar.style.width = (progress * 100) + '%';
+                    loadingText.textContent = `Loading... ${Math.round(progress * 100)}%`;
+                },
+                onExecute: () => {
+                    clearInterval(messageInterval);
+                    loadingScreen.classList.add('hidden');
+                    canvas.focus();
+                }
+            };
+            
+            if (typeof Godot !== 'undefined') {
+                Godot(config).then(instance => {
+                    window.godotInstance = instance;
+                });
+            }
+        };
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

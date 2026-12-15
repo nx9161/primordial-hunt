@@ -1,0 +1,164 @@
+[gd_scene load_steps=2 format=3
+
+[ext_resource type="Script" path="res://scripts/ui/CraftingMenu.gd" id="1_crafting_script"]
+
+[node name="CraftingMenu" type="Control"]
+script = ExtResource("1_crafting_script")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.05, 0.95)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50
+offset_top = 50
+offset_right = -50
+offset_bottom = -50
+grow_horizontal = 2
+grow_vertical = 2
+
+	[node name="Header" type="HBoxContainer" parent="Panel"]
+	anchors_preset = 6
+	anchor_right = 1.0
+	offset_left = 20
+	offset_top = 20
+	offset_right = -20
+	offset_bottom = -780
+	alignment = 2
+	theme_override_constants/separation = 20
+	
+		[node name="Title" type="Label" parent="Header"]
+		text = "CRAFTING"
+		horizontal_alignment = 1
+		custom_font_sizes/font_size = 28
+		custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+		
+		[node name="StationTabs" type="TabBar" parent="Header"]
+		tabs = ["Campfire", "Workbench"]
+		min_width = 300
+	
+	[node name="Content" type="HBoxContainer" parent="Panel"]
+	anchors_preset = 15
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = 20
+	offset_top = 80
+	offset_right = -20
+	offset_bottom = -80
+	grow_horizontal = 2
+	grow_vertical = 2
+	
+		[node name="Categories" type="VBoxContainer" parent="Content"]
+		custom_minimum_size = Vector2(180, 0)
+		size_flags_horizontal = 1
+		theme_override_constants/separation = 5
+		
+			[node name="AllBtn" type="Button" parent="Categories"]
+			text = "ALL"
+			custom_font_sizes/font_size = 16
+			
+			[node name="WeaponsBtn" type="Button" parent="Categories"]
+			text = "WEAPONS"
+			custom_font_sizes/font_size = 16
+			
+			[node name="ArmorBtn" type="Button" parent="Categories"]
+			text = "ARMOR"
+			custom_font_sizes/font_size = 16
+			
+			[node name="TrapsBtn" type="Button" parent="Categories"]
+			text = "TRAPS"
+			custom_font_sizes/font_size = 16
+			
+			[node name="ConsumablesBtn" type="Button" parent="Categories"]
+			text = "CONSUMABLES"
+			custom_font_sizes/font_size = 16
+			
+			[node name="ToolsBtn" type="Button" parent="Categories"]
+			text = "TOOLS"
+			custom_font_sizes/font_size = 16
+			
+			[node name="UpgradesBtn" type="Button" parent="Categories"]
+			text = "UPGRADES"
+			custom_font_sizes/font_size = 16
+		
+		[node name="RecipeList" type="ScrollContainer" parent="Content"]
+		custom_minimum_size = Vector2(400, 0)
+		size_flags_horizontal = 3
+		
+			[node name="RecipeVBox" type="VBoxContainer" parent="RecipeList"]
+			anchors_preset = 15
+			anchor_right = 1.0
+			anchor_bottom = 1.0
+			grow_horizontal = 2
+			grow_vertical = 2
+			theme_override_constants/separation = 5
+		
+		[node name="RecipeDetail" type="PanelContainer" parent="Content"]
+		custom_minimum_size = Vector2(350, 0)
+		size_flags_horizontal = 1
+		
+			[node name="DetailVBox" type="VBoxContainer" parent="RecipeDetail"]
+			anchors_preset = 15
+			anchor_right = 1.0
+			anchor_bottom = 1.0
+			grow_horizontal = 2
+			grow_vertical = 2
+			theme_override_constants/separation = 10
+			
+				[node name="DetailName" type="Label" parent="DetailVBox"]
+				text = "Select a recipe"
+				custom_font_sizes/font_size = 20
+				horizontal_alignment = 1
+				autowrap_mode = 1
+				custom_font_colors/font_color = Color(1, 0.95, 0.8, 1)
+				
+				[node name="DetailDesc" type="Label" parent="DetailVBox"]
+				text = ""
+				custom_font_sizes/font_size = 14
+				horizontal_alignment = 1
+				autowrap_mode = 1
+				custom_font_colors/font_color = Color(0.8, 0.7, 0.6, 1)
+				
+				[node name="IngredientsLabel" type="Label" parent="DetailVBox"]
+				text = "INGREDIENTS"
+				custom_font_sizes/font_size = 16
+				horizontal_alignment = 1
+				custom_font_colors/font_color = Color(1, 0.7, 0.3, 1)
+				
+				[node name="IngredientsList" type="VBoxContainer" parent="DetailVBox"]
+				theme_override_constants/separation = 5
+				
+				[node name="CraftBtn" type="Button" parent="DetailVBox"]
+				text = "CRAFT"
+				custom_minimum_size = Vector2(0, 45)
+				custom_font_sizes/font_size = 18
+				disabled = true
+				
+				[node name="CraftTime" type="Label" parent="DetailVBox"]
+				text = ""
+				custom_font_sizes/font_size = 14
+				horizontal_alignment = 1
+				custom_font_colors/font_color = Color(0.7, 0.6, 0.5, 1)
+
+	[node name="CloseBtn" type="Button" parent="Panel"]
+	anchors_preset = 8
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	offset_left = -120
+	offset_top = -50
+	offset_right = -20
+	offset_bottom = -10
+	text = "CLOSE"
+	custom_font_sizes/font_size = 18
