@@ -25,18 +25,18 @@ jobs:
           unzip -q Godot_v4.3-stable_linux.x86_64.zip
           mv Godot_v4.3-stable_linux.x86_64 Godot_v4.3
           chmod +x Godot_v4.3
-          echo "~/.local/share/godot/Godot_v4.3" >> $GITHUB_PATH
+          echo "GODOT_PATH=~/.local/share/godot/Godot_v4.3" >> $GITHUB_ENV
 
       - name: Import project
         run: |
           cd ${{ github.workspace }}
-          godot --headless --editor --quit
+          ${{ env.GODOT_PATH }} --headless --editor --quit
 
       - name: Export Web
         run: |
           cd ${{ github.workspace }}
           mkdir -p build/web
-          godot --headless --export-release "Web" build/web/index.html
+          ${{ env.GODOT_PATH }} --headless --export-release "Web" build/web/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
