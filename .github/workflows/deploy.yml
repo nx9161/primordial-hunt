@@ -17,13 +17,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Godot
-        uses: firebelley/godot-export@v8.0.0
-        with:
-          godot_version: 4.3
-          export_name: Web
-          export_path: build/web
-          relative_path: true
+      - name: Setup Godot 4.3
+        run: |
+          mkdir -p ~/.local/share/godot
+          cd ~/.local/share/godot
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          mv Godot_v4.3-stable_linux.x86_64 Godot_v4.3
+          chmod +x Godot_v4.3
+          echo "~/.local/share/godot/Godot_v4.3" >> $GITHUB_PATH
+
+      - name: Import project
+        run: |
+          cd ${{ github.workspace }}
+          godot --headless --editor --quit
+
+      - name: Export Web
+        run: |
+          cd ${{ github.workspace }}
+          mkdir -p build/web
+          godot --headless --export-release "Web" build/web/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
