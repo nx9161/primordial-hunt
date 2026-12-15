@@ -2,6 +2,8 @@ extends Node
 
 static var instance: TrackingManager
 
+var TrackClass: Script = preload("res://scripts/tracking/Track.gd")
+
 var active_tracks: Array[Node] = []
 var track_pool: Array[Node] = []
 var max_tracks: int = 200
@@ -24,7 +26,7 @@ func _preload_track_pool() -> void:
 		track_pool.append(track)
 
 func _create_track_node() -> Node:
-	var track = Track.new()
+	var track = TrackClass.new()
 	track.name = "Track"
 	return track
 

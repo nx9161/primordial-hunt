@@ -61,13 +61,13 @@ func _populate_controls() -> void:
 	for control in kbm_controls:
 		var name_lbl = Label.new()
 		name_lbl.text = control[0]
-		name_lbl.custom_font_sizes/font_size = 14
+		name_lbl.custom_font_sizes.font_size = 14
 		name_lbl.add_theme_color_override("font_color", Color(0.9, 0.8, 0.7, 1))
 		kbm_grid.add_child(name_lbl)
 		
 		var key_lbl = Label.new()
 		key_lbl.text = control[1]
-		key_lbl.custom_font_sizes/font_size = 14
+		key_lbl.custom_font_sizes.font_size = 14
 		key_lbl.horizontal_alignment = 2
 		key_lbl.add_theme_color_override("font_color", Color(0.7, 0.9, 1, 1))
 		kbm_grid.add_child(key_lbl)
@@ -79,13 +79,13 @@ func _populate_controls() -> void:
 	for control in gp_controls:
 		var name_lbl = Label.new()
 		name_lbl.text = control[0]
-		name_lbl.custom_font_sizes/font_size = 14
+		name_lbl.custom_font_sizes.font_size = 14
 		name_lbl.add_theme_color_override("font_color", Color(0.9, 0.8, 0.7, 1))
 		gp_grid.add_child(name_lbl)
 		
 		var key_lbl = Label.new()
 		key_lbl.text = control[1]
-		key_lbl.custom_font_sizes/font_size = 14
+		key_lbl.custom_font_sizes.font_size = 14
 		key_lbl.horizontal_alignment = 2
 		key_lbl.add_theme_color_override("font_color", Color(0.7, 0.9, 1, 1))
 		gp_grid.add_child(key_lbl)

@@ -53,5 +53,5 @@ static func chain_callbacks(tween: Tween, callbacks: Array[Callable]) -> Tween:
 	return tween
 
 static func wait_for_signal(tween: Tween, source: Object, signal: String) -> Tween:
-	tween.tween_callback(Callable(target, "_on_tween_wait").bind(source, signal))
+	tween.tween_callback(Callable(source, "_on_tween_wait").bind(source, signal))
 	return tween

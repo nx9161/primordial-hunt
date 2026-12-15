@@ -66,7 +66,7 @@ func _refresh() -> void:
 		# Add count label
 		var count_lbl = Label.new()
 		count_lbl.text = "x%d" % count
-		count_lbl.custom_font_sizes/font_size = 12
+		count_lbl.custom_font_sizes.font_size = 12
 		count_lbl.horizontal_alignment = 2
 		count_lbl.anchors_preset = 8
 		count_lbl.anchor_right = 1.0
@@ -120,7 +120,7 @@ func _on_item_selected(item_id: String) -> void:
 	for stat_name in stats:
 		var lbl = Label.new()
 		lbl.text = "%s: %s" % [stat_name, stats[stat_name]]
-		lbl.custom_font_sizes/font_size = 13
+		lbl.custom_font_sizes.font_size = 13
 		lbl.add_theme_color_override("font_color", Color(0.8, 0.8, 0.7, 1))
 		detail_stats.add_child(lbl)
 	

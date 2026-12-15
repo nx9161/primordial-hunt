@@ -110,7 +110,7 @@ func _on_fullscreen_toggled(pressed: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if pressed else DisplayServer.WINDOW_MODE_WINDOWED)
 
 func _on_vsync_toggled(pressed: bool) -> void:
-	RenderingServer.set_vsync_enabled(pressed)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if pressed else DisplayServer.VSYNC_DISABLED)
 
 func _on_fps_limit_changed(idx: int) -> void:
 	var limits = [30, 60, 120, 144, 0]

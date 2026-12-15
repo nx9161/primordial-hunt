@@ -17,7 +17,7 @@ class_name CraftingMenu
 var recipes: Array[Dictionary] = []
 var current_station: String = "campfire"
 var current_category: String = "all"
-var selected_recipe: Dictionary = null
+var selected_recipe: Dictionary
 var recipe_buttons: Array[Button] = []
 
 func _ready() -> void:
@@ -71,7 +71,7 @@ func _populate_recipe_list() -> void:
 		var btn = Button.new()
 		btn.text = _get_recipe_display_name(recipe)
 		btn.custom_minimum_size = Vector2(0, 40)
-		btn.custom_font_sizes/font_size = 16
+		btn.custom_font_sizes.font_size = 16
 		btn.horizontal_alignment = 0
 		btn.tooltip_text = _get_recipe_tooltip(recipe)
 		
@@ -146,7 +146,7 @@ func _on_recipe_selected(recipe: Dictionary) -> void:
 		var hbox = HBoxContainer.new()
 		var lbl = Label.new()
 		lbl.text = "%s: %d/%d" % [name, have, need]
-		lbl.custom_font_sizes/font_size = 14
+		lbl.custom_font_sizes.font_size = 14
 		if have < need:
 			lbl.add_theme_color_override("font_color", Color(1, 0.4, 0.4))
 			all_satisfied = false

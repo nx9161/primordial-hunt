@@ -71,12 +71,12 @@ func _on_continue() -> void:
 
 func _on_settings() -> void:
 	AudioManager.play_sfx(preload("res://resources/audio/sfx/ui_select.wav"))
-	%/../SettingsMenu.visible = true
-	%/../SettingsMenu.grab_focus()
+	get_node("../SettingsMenu").visible = true
+	get_node("../SettingsMenu").grab_focus()
 
 func _on_credits() -> void:
 	AudioManager.play_sfx(preload("res://resources/audio/sfx/ui_select.wav"))
-	%/../CreditsScreen.visible = true  # TODO: Create credits screen
+	get_node("../CreditsScreen").visible = true  # TODO: Create credits screen
 
 func _on_quit() -> void:
 	AudioManager.play_sfx(preload("res://resources/audio/sfx/ui_select.wav"))

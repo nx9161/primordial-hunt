@@ -145,11 +145,11 @@ func _process_movement(delta: float) -> void:
 		_face_target(lock_on_target.global_position)
 	
 	if wish_dir.length() > 0.1:
-		var accel = is_on_floor() ? acceleration : air_acceleration
+		var accel = acceleration if is_on_floor() else air_acceleration
 		velocity.x = Mathf.lerp(velocity.x, wish_dir.x * target_speed, accel * delta)
 		velocity.z = Mathf.lerp(velocity.z, wish_dir.z * target_speed, accel * delta)
 	else:
-		var drag = is_on_floor() ? 20.0 : 5.0
+		var drag = 20.0 if is_on_floor() else 5.0
 		velocity.x = Mathf.lerp(velocity.x, 0.0, drag * delta)
 		velocity.z = Mathf.lerp(velocity.z, 0.0, drag * delta)
 	

@@ -87,7 +87,7 @@ func _show_notification(message: String, duration: float, type: String) -> void:
 	var notif = Label.new()
 	notif.text = message
 	notif.horizontal_alignment = 1
-	notif.custom_font_sizes/font_size = 16
+	notif.custom_font_sizes.font_size = 16
 	notif.autowrap_mode = 2
 	
 	match type:

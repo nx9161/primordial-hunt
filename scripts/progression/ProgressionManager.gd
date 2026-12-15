@@ -168,11 +168,11 @@ static func award_xp(current_xp: int, amount: int) -> Dictionary:
 		"new_level": new_level,
 		"leveled_up": leveled_up,
 		"skill_points_gained": skill_points_gained,
-		"xp_to_next": get_xp_for_next_level(new_level) - (new_xp - sum([calculate_xp_for_level(i) for i in range(1, new_level)]))
+		"xp_to_next": get_xp_for_next_level(new_level) - (new_xp - _calc_total_xp(new_level))
 	}
 
 static func check_region_unlock(region_id: String, game_state: Dictionary) -> bool:
-	var region_data = load_resource("res://resources/data/region_data.tres")
+	var region_data = load("res://resources/data/region_data.tres")
 	var region = region_data.regions.get(region_id, {})
 	var requirements = region.get("unlock_requirements", {})
 	
@@ -219,7 +219,7 @@ static func get_next_objectives(game_state: Dictionary) -> Array[Dictionary]:
 	
 	# Add hunt objectives for undiscovered beasts
 	var hunted = game_state.get("hunted_beasts", {})
-	var beast_data = load_resource("res://resources/data/beast_data.tres")
+	var beast_data = load("res://resources/data/beast_data.tres")
 	for beast_id in beast_data.beasts:
 		if beast_id not in hunted:
 			var beast = beast_data.beasts[beast_id]
@@ -233,3 +233,9 @@ static func get_next_objectives(game_state: Dictionary) -> Array[Dictionary]:
 			})
 	
 	return objectives
+
+static func _calc_total_xp(max_level: int) -> int:
+	var total = 0
+	for i in range(1, max_level + 1):
+		total += calculate_xp_for_level(i)
+	return total

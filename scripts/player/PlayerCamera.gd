@@ -89,14 +89,14 @@ func _process_collision(delta: float) -> void:
 
 func _process_smoothing(delta: float) -> void:
 	# Smooth orbit angles
-	yaw = MathUtils.lerp_angle(yaw, target_yaw, orbit_smoothing * delta)
-	pitch = MathUtils.lerp_angle(pitch, target_pitch, orbit_smoothing * delta)
+	yaw = lerp_angle(yaw, target_yaw, orbit_smoothing * delta)
+	pitch = lerp_angle(pitch, target_pitch, orbit_smoothing * delta)
 	
 	pivot.rotation.y = yaw
 	rotation.x = pitch
 	
 	# Smooth distance
-	current_distance = Mathf.lerp(current_distance, target_distance, collision_smoothing * delta)
+	current_distance = lerp(current_distance, target_distance, collision_smoothing * delta)
 	position.z = current_distance
 
 func _process_shake(delta: float) -> void:

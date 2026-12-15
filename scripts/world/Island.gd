@@ -192,8 +192,8 @@ func _change_weather() -> void:
 
 func _update_lighting() -> void:
 	# Sun position based on time
-	var sun_lat = MathUtils.remap(MathUtils.wrap(time_of_day - 6.0, 0.0, 24.0), 0.0, 24.0, -0.5, 0.5)
-	var sun_lon = MathUtils.remap(MathUtils.wrap(time_of_day - 6.0, 0.0, 24.0), 0.0, 24.0, -1.0, 1.0)
+	var sun_lat = MathUtils.remap(fmod(time_of_day - 6.0, 24.0), 0.0, 24.0, -0.5, 0.5)
+	var sun_lon = MathUtils.remap(fmod(time_of_day - 6.0, 24.0), 0.0, 24.0, -1.0, 1.0)
 	
 	# Update sky
 	var sky = environment.background_sky
