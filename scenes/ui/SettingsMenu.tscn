@@ -1,14 +1,10 @@
-[gd_scene load_steps=2 format=3
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="1_settings_script"]
 
-[node name="SettingsMenu" type="Control"]
+[node name="SettingsMenu" type="CanvasLayer"]
 script = ExtResource("1_settings_script")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layer = 101
 
 [node name="Overlay" type="ColorRect" parent="."]
 anchors_preset = 15

@@ -1,2 +1,4 @@
 res://scenes/main/Main.tscn::5202d2a3d534eee19eb29a6c4db2b098::1797300208::res://.godot/exported/133200997/export-68a04552abb3f12a362e1db2098e38c9-Main.scn
 res://default_bus_layout.tres::3b289b62ae6478efa792bf23201aa05f::1797300208::res://.godot/exported/133200997/export-19246414aa9fb561ced4b8dce477acec-default_bus_layout.res
+res://scenes/ui/SettingsMenu.tscn::85f0d4179a30d9f72e91cf8e9a09414b::1797303762::res://.godot/exported/133200997/export-058972e084e5fbc82659a99145b0cbba-SettingsMenu.scn
+res://scenes/ui/TitleScreen.tscn::e9c03a5dcc2689396fe4485eb813cd32::1797303741::res://.godot/exported/133200997/export-c181bf1d3170a3921e07fa947e5b67a4-TitleScreen.scn
