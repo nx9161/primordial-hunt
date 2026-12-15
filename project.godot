@@ -1,27 +1,84 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
 [application]
 
 config/name="Primordial Hunt"
+run/main_scene="res://scenes/main/Main.tscn"
+config/features=PackedStringArray("4.3")
 config/icon="res://resources/textures/icon.png"
 config/main_scene="res://scenes/main/Main.tscn"
 config/frame_rate_limit=60
 config/gui_scaling_mode=1
 config/gui_base_size=[1920, 1080]
 config/gui_allow_hidpi_scaling=true
+config_version=3
+engine_version="4.3"
 
-run/main_scene="res://scenes/main/Main.tscn"
+[audio]
+
+audio/general/default_bus_layout="res://default_bus_layout.tres"
+audio/driver/enable_audio=true
+
+[autoload]
+
+GameManager="*res://scripts/core/GameManager.gd"
+InputManager="*res://scripts/core/InputManager.gd"
+SaveSystem="*res://scripts/core/SaveSystem.gd"
+AudioManager="*res://scripts/core/AudioManager.gd"
+SignalBus="*res://scripts/utils/SignalBus.gd"
+TrackingManager="*res://scripts/tracking/TrackingManager.gd"
+
+[data_00]
+
+data="res://resources/data/beast_data.tres"
+
+[data_01]
+
+data="res://resources/data/weapon_data.tres"
+
+[data_02]
+
+data="res://resources/data/armor_data.tres"
+
+[data_03]
+
+data="res://resources/data/crafting_recipes.tres"
+
+[data_04]
+
+data="res://resources/data/region_data.tres"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/resizable=true
 window/size/fullscreen=false
-window/size/borderless=false
-window/size/always_on_top=false
-window/per_pixel_transparency/allowed=false
 window/per_pixel_transparency/enabled=false
 window/vsync_mode=1
 window/vsync_via_compositor=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("")
+
+[feature_profiles]
+
+enabled=PackedStringArray("")
+mobile=["mobile"]
+web=["web"]
+
+[physics]
+
+physics/common/physics_ticks_per_second=60
+physics/3d/default_solver_iterations=8
 
 [rendering]
 
@@ -46,54 +103,3 @@ rendering_3d/environment/defaults/default_ambient_light=Color(0.15, 0.1, 0.2, 1)
 rendering_3d/environment/defaults/default_ambient_light_energy=0.3
 rendering_3d/environment/defaults/default_reflection_intensity=0.5
 rendering_3d/environment/defaults/default_gi_intensity=0.5
-
-[physics]
-
-physics/common/physics_ticks_per_second=60
-physics/3d/default_solver_iterations=8
-
-[audio]
-
-audio/general/default_bus_layout="res://default_bus_layout.tres"
-audio/driver/enable_audio=true
-
-[autoload]
-
-GameManager="*res://scripts/core/GameManager.gd"
-InputManager="*res://scripts/core/InputManager.gd"
-SaveSystem="*res://scripts/core/SaveSystem.gd"
-AudioManager="*res://scripts/core/AudioManager.gd"
-SignalBus="*res://scripts/utils/SignalBus.gd"
-TrackingManager="*res://scripts/tracking/TrackingManager.gd"
-
-[editor_plugins]
-
-enabled=PackedStringArray("")
-
-[feature_profiles]
-
-enabled=PackedStringArray("")
-mobile=["mobile"]
-web=["web"]
-
-[scenes]
-
-[data_00]
-
-data="res://resources/data/beast_data.tres"
-
-[data_01]
-
-data="res://resources/data/weapon_data.tres"
-
-[data_02]
-
-data="res://resources/data/armor_data.tres"
-
-[data_03]
-
-data="res://resources/data/crafting_recipes.tres"
-
-[data_04]
-
-data="res://resources/data/region_data.tres"
