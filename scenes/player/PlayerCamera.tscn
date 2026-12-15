@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3
+[gd_scene load_steps=2 format=3 uid="uid://vuc6vF9SkzOx0yeRTwiQtg"
 
 [ext_resource type="Script" path="res://scripts/player/PlayerCamera.gd" id="1_camera_script"]
 

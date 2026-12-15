@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3
+[gd_scene load_steps=3 format=3 uid="uid://j5OtHrBkcPsfCQp-XYrtyA"
 
 [ext_resource type="Script" path="res://scripts/beasts/Raptor.gd" id="1_raptor_script"]
 [ext_resource type="PackedScene" path="res://scenes/beasts/BeastBase.tscn" id="2_base"]

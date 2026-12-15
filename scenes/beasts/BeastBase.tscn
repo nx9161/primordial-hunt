@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3
+[gd_scene load_steps=3 format=3 uid="uid://1PsjhF15RW6LmFKDjVHZyQ"
 
 [ext_resource type="Script" path="res://scripts/beasts/BeastBase.gd" id="1_beast_script"]
 [ext_resource type="PackedScene" path="res://scenes/beasts/Track.tscn" id="2_track"]

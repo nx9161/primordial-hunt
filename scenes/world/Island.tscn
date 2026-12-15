@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3] uid="uid://24j4hvsc7sLHG4e43PfcpA"
 
 [ext_resource type="Script" path="res://scripts/world/Island.gd" id="1_island_script"]
 [ext_resource type="PackedScene" path="res://scenes/beasts/BeastBase.tscn" id="2_beast_base"]
@@ -43,18 +43,18 @@ shadow_enabled = true
 shadow_max_distance = 200.0
 shadow_normal_bias = 0.1
 shadow_bias = 0.001
-light_projector = SubResource("2_light_proj")
+light_projector = SubResource("1_light_proj")
 
 [node name="FogVolumes" type="Node3D" parent="."]
 
-[sub_resource type="LightProjector" id="2_light_proj"]
-texture = SubResource("4_shadow_tex")
+[sub_resource type="LightProjector" id="1_light_proj"]
+texture = SubResource("2_shadow_tex")
 
-[sub_resource type="NoiseTexture2D" id="4_shadow_tex"]
-noise = SubResource("5_noise")
+[sub_resource type="NoiseTexture2D" id="2_shadow_tex"]
+noise = SubResource("3_noise")
 seamless = true
 
-[sub_resource type="FastNoiseLite" id="5_noise"]
+[sub_resource type="FastNoiseLite" id="3_noise"]
 noise_type = 1
 frequency = 0.5
 fractal_octaves = 4

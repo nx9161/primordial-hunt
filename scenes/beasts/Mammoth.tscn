@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3
+[gd_scene load_steps=3 format=3 uid="uid://7dQQLjBirYSXKn-fcWFqOg"
 
 [ext_resource type="Script" path="res://scripts/beasts/Mammoth.gd" id="1_mammoth_script"]
 [ext_resource type="PackedScene" path="res://scenes/beasts/BeastBase.tscn" id="2_base"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=4 format=3] uid="uid://3FLmZdlCoH9-iA3CCP743A"
 
 [ext_resource type="Script" path="res://scripts/ui/TitleScreen.gd" id="1_title_script"]
 [ext_resource type="Texture2D" path="res://resources/textures/title_bg.png" id="2_bg"]

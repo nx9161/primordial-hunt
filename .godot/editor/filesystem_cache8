@@ -5,7 +5,7 @@ DEVELOPMENT_SUMMARY.md::TextFile::-1::1797300208::0::1::::<><>::
 export_presets.cfg::TextFile::-1::1797300208::0::1::::<><>::
 FINAL_SUMMARY.md::TextFile::-1::1797300208::0::1::::<><>::
 ::res://build/::1797302083
-::res://build/web/::1797303801
+::res://build/web/::1797355835
 index.apple-touch-icon.png::CompressedTexture2D::85393457766374814::1797303801::1797355835::1::::<><>::
 index.icon.png::CompressedTexture2D::4521969124495397402::1797303801::1797355835::1::::<><>::
 index.png::CompressedTexture2D::8718709962459196441::1797303801::1797355835::1::::<><>::
@@ -25,8 +25,9 @@ beast_data.tres::Resource::-1::1797300208::0::1::::<><>::
 crafting_recipes.tres::Resource::-1::1797300208::0::1::::<><>::
 region_data.tres::Resource::-1::1797300208::0::1::::<><>::
 weapon_data.tres::Resource::-1::1797300208::0::1::::<><>::
-::res://resources/textures/::1797301398
+::res://resources/textures/::1797355860
 icon.png::CompressedTexture2D::3380536949949108784::1797300208::1797301398::1::::<><>::
+title_bg.png::CompressedTexture2D::651080284705700159::1797355860::1797355880::1::::<><>::
 ::res://scenes/::1797300208
 ::res://scenes/beasts/::1797300208
 AshenStag.tscn::PackedScene::-1::1797300208::0::1::::<><>::
