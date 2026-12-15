@@ -27,6 +27,17 @@ jobs:
           chmod +x Godot_v4.3
           echo "GODOT_PATH=~/.local/share/godot/Godot_v4.3" >> $GITHUB_ENV
 
+      - name: Install Web Export Templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          cd ~/.local/share/godot/export_templates/4.3.stable
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+          tar -xzf Godot_v4.3-stable_export_templates.tpz
+          rm Godot_v4.3-stable_export_templates.tpz
+          # Copy web templates to expected locations
+          cp templates/web_nothreads_debug.zip .
+          cp templates/web_nothreads_release.zip .
+
       - name: Import project
         run: |
           cd ${{ github.workspace }}
