@@ -51,6 +51,17 @@ func _ready() -> void:
 	load_settings()
 	var save_data = SaveSystem.load_game()
 	_on_game_loaded(save_data)
+	
+	# Instantiate TitleScreen
+	var title_screen = preload("res://scenes/ui/TitleScreen.tscn").instantiate()
+	add_child(title_screen)
+	
+	# Instantiate SettingsMenu
+	var settings_menu = preload("res://scenes/ui/SettingsMenu.tscn").instantiate()
+	add_child(settings_menu)
+	
+	# Initialize to TITLE state
+	change_state(GameState.TITLE)
 
 func _on_game_loaded(save_data: Dictionary) -> void:
 	if save_data:
@@ -82,10 +93,12 @@ func change_state(new_state: GameState) -> void:
 	match new_state:
 		GameState.PLAYING:
 			InputManager.set_mouse_mode(InputManager.MOUSE_MODE_CAPTURED)
+			_load_game_world()
 		GameState.PAUSED, GameState.SETTINGS, GameState.CRAFTING, GameState.MAP:
 			InputManager.set_mouse_mode(InputManager.MOUSE_MODE_VISIBLE)
 		GameState.TITLE:
 			InputManager.set_mouse_mode(InputManager.MOUSE_MODE_VISIBLE)
+			_unload_game_world()
 
 func add_to_inventory(item_id: String, amount: int = 1) -> void:
 	inventory[item_id] = inventory.get(item_id, 0) + amount
@@ -205,6 +218,51 @@ func apply_settings() -> void:
 	AudioManager.set_master_volume(master_volume)
 	AudioManager.set_music_volume(music_volume)
 	AudioManager.set_sfx_volume(sfx_volume)
+
+func _load_game_world() -> void:
+	# Load Island scene
+	var island_scene = preload("res://scenes/world/Island.tscn")
+	var island = island_scene.instantiate()
+	add_child(island)
+	
+	# Load Player scene
+	var player_scene = preload("res://scenes/player/Player.tscn")
+	var player = player_scene.instantiate()
+	player.name = "Player"
+	island.add_child(player)
+	
+	# Position player at spawn point based on current region
+	if current_region == "jungle_ravines" or current_region == "":
+		player.global_position = Vector3(0, 5, 0)
+	elif current_region == "black_sand_coast":
+		player.global_position = Vector3(100, 5, 0)
+	elif current_region == "steaming_springs":
+		player.global_position = Vector3(200, 5, 0)
+	elif current_region == "lava_fields":
+		player.global_position = Vector3(300, 5, 0)
+	elif current_region == "high_caldera_paths":
+		player.global_position = Vector3(400, 5, 0)
+	elif current_region == "signal_tower":
+		player.global_position = Vector3(500, 5, 0)
+	else:
+		player.global_position = campfire_position if campfire_position != Vector3.ZERO else Vector3(0, 5, 0)
+	
+	# Apply saved equipment stats
+	_apply_equipment_stats(player)
+
+func _unload_game_world() -> void:
+	# Remove Island and Player if they exist
+	for child in get_children():
+		if child.name == "Island" or child.name == "Player":
+			child.queue_free()
+
+func _apply_equipment_stats(player: Node) -> void:
+	# Apply armor stats
+	var armor_data = load("res://resources/data/armor_data.tres")
+	if armor_data and equipped_armor in armor_data.armor_sets:
+		var armor = armor_data.armor_sets[equipped_armor]
+		player.max_health = 100.0 + armor.total_defense * 2
+		player.health = min(player.health, player.max_health)
 
 func _notification(what: int) -> void:
 	if what == 1002:  # NOTIFICATION_WM_QUIT_REQUEST

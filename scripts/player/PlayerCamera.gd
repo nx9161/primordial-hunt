@@ -42,6 +42,9 @@ func _ready() -> void:
 	target_yaw = yaw
 	target_pitch = pitch
 	
+	# Make this camera current
+	make_current()
+	
 	SignalBus.screen_shake_requested.connect(_on_screen_shake)
 	SignalBus.hit_pause_requested.connect(_on_hit_pause)
 
